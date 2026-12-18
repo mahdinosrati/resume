@@ -4,34 +4,65 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مهدی نصرتی | Mahdi Nosrati</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<script>
+const root=document.documentElement
+const systemTheme=matchMedia('(prefers-color-scheme: dark)')
+let choice
+try {choice=localStorage.getItem('resume-theme')} catch {}
+function applyTheme(){
+ root.dataset.theme=choice || (systemTheme.matches?'dark':'light')
+}
+function switchTheme(){
+ choice=root.dataset.theme==='dark'?'light':'dark'
+ applyTheme()
+ try {localStorage.setItem('resume-theme',choice)} catch {}
+}
+applyTheme()
+systemTheme.addEventListener('change',applyTheme)
+</script>
 <style>
+:root{color-scheme:light;--bg:#f4f7f6;--ink:#112d32;--muted:#476066;--accent:#006e60;--line:#d3e2df;--card:#fff;--soft:#e1f3eb;--glow:#bcebdd;--solid:#006958;--on:#fff}
+@media screen{
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b131b;--ink:#eff7fa;--muted:#afc3cf;--accent:#67e6c6;--line:#283e49;--card:#111f2a;--soft:#19353a;--glow:#124741;--solid:#67e6c6;--on:#08211d}
+}
 *{box-sizing:border-box}
-body{margin:auto;width:min(92%,980px);font:16px/1.95 Vazirmatn,Arial,sans-serif;background:#f8faf8;color:#152e32}
-nav,header,footer,.links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-nav,footer{padding:22px 0;justify-content:space-between}
-nav,header,section{border-bottom:1px solid #d5dfdc}
-strong{font:bold 23px Arial;letter-spacing:-1px;margin-inline-end:auto}
-i,h2,time,a{color:#007467}
+body{margin:auto;width:min(92%,1024px);font:16px/1.95 Vazirmatn,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+nav,header,footer,.links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav,footer{padding:24px 0;justify-content:space-between}
+nav{border-bottom:1px solid var(--line)}
+strong{font:800 26px Arial;letter-spacing:-2px;margin-inline-end:auto}
+i,h2,time,a,header b{color:var(--accent)}
 button,a{font:inherit;cursor:pointer;text-decoration:none}
-button,.links a{padding:6px 17px;border-radius:24px;border:1px solid #bacdc8;background:transparent;color:inherit;font-size:14px}
-.links a:first-child,button:hover,.links a:hover{background:#00695e;color:white;border-color:#00695e}
-a:hover{text-decoration:underline}
+button,.links a{padding:0 16px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;font-size:14px;font-weight:600}
+button:hover,.links a:hover{border-color:var(--accent);color:var(--accent)}
+.links a:first-child{background:var(--solid);color:var(--on);border-color:transparent}
+.links a:first-child:hover{filter:brightness(1.12)}
+#theme{width:42px;padding:0;color:var(--accent)}
+[data-theme=dark] .moon,[data-theme=light] .sun,[lang=fa] .en,[lang=en] .fa{display:none}
 header{padding:64px 0;justify-content:space-between}
-header div:first-child{flex:1;min-width:55%}
-h1{font-size:clamp(42px,6vw,74px);line-height:1.35;margin:12px 0}
-p{color:#485e60;margin:6px 0 22px;max-width:560px}
-svg{width:37%;background:radial-gradient(closest-side,#cef1e6,transparent)}
-section{display:grid;grid-template-columns:25% 1fr;padding:40px 0}
+header>div{flex:1;min-width:55%}
+header b{font-size:15px}
+header b:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--soft);margin-inline:5px 14px}
+h1{font-size:clamp(42px,6vw,72px);line-height:1.35;margin:14px 0}
+:lang(en) h1{letter-spacing:-.05em}
+p{color:var(--muted);margin:8px 0 24px;max-width:590px}
+header>svg{width:36%;stroke:var(--accent);background:radial-gradient(closest-side,var(--glow),transparent)}
+header svg g#server{stroke:#007467}
+section{display:grid;grid-template-columns:24% 1fr;padding:36px;margin-bottom:18px;border:1px solid var(--line);border-radius:24px;background:var(--card)}
 h2,h3{font-size:19px;margin:0}
-article{border-inline-start:1px solid #bdd5cf;padding-inline-start:26px;position:relative;display:flow-root}
-article:before{content:"";position:absolute;inset-inline-start:-5px;top:13px;width:9px;height:9px;border-radius:100%;background:#008877}
-time{font-size:14px}
-span{display:inline-block;background:#e6eeeb;padding:3px 12px;border-radius:6px;margin:3px;font-size:14px}
-[lang=fa] .en,[lang=en] .fa{display:none}
-@media(max-width:720px){section{display:block;padding:28px 0}h2{margin-bottom:18px}svg{display:none}header{padding:40px 0}button{padding:5px 11px}}
-@media print{body{width:100%;font-size:11px}nav,svg,.links{display:none}header,section{padding:10px 0}h1{font-size:30px}p{margin:0 0 8px}span,time{font-size:11px}}
+article{border-inline-start:1px solid var(--line);padding-inline-start:26px;position:relative;display:flow-root}
+article:before{content:"";position:absolute;inset-inline-start:-5px;top:12px;width:9px;height:9px;border-radius:100%;background:var(--accent);box-shadow:0 0 0 5px var(--soft)}
+article:last-child p{margin-bottom:0}
+time{font-size:14px;font-weight:600}
+span{display:inline-block;background:var(--soft);padding:4px 12px;border-radius:8px;margin:3px;font-size:14px}
+@media(max-width:720px){section{display:block;padding:22px;border-radius:18px}h2{margin-bottom:18px}header>svg{display:none}header{padding:40px 4px}button{padding:0 10px;font-size:13px}nav{gap:6px}article{padding-inline-start:18px}h3{font-size:17px}}
+@media print{body{width:100%;font-size:11px;background:white}nav,header>svg,.links{display:none}header,section{padding:10px 0;margin:0;border:none}h1{font-size:30px}h2,h3{font-size:14px}p{margin:0 0 8px}span,time{font-size:11px}article{break-inside:avoid}}
 </style>
-<nav><strong dir="ltr">MN<i>.</i></strong><button onclick="print()"><bdi class="fa">چاپ / ذخیره PDF</bdi><bdi class="en">Print / Save PDF</bdi></button><button onclick="toggleLanguage()"><bdi class="fa">English</bdi><bdi class="en">فارسی</bdi></button></nav>
+<nav><strong dir="ltr">MN<i>.</i></strong><button onclick="print()"><bdi class="fa">چاپ / ذخیره PDF</bdi><bdi class="en">Print / Save PDF</bdi></button><button onclick="toggleLanguage()"><bdi class="fa">English</bdi><bdi class="en">فارسی</bdi></button><button id="theme" onclick="switchTheme()" aria-label="تغییر تم">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+</svg></button></nav>
 <main>
 <header>
 <div>
@@ -61,6 +92,7 @@ span{display:inline-block;background:#e6eeeb;padding:3px 12px;border-radius:6px;
 <script>
 function toggleLanguage(){
  const root=document.documentElement, english=root.lang==='fa'
+ document.getElementById('theme').setAttribute('aria-label',english?'Toggle theme':'تغییر تم')
  root.lang=english?'en':'fa'
  root.dir=english?'ltr':'rtl'
 }
