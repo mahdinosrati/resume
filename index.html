@@ -40,13 +40,13 @@ button:hover,.links a:hover{border-color:var(--accent);color:var(--accent)}
 #theme{width:42px;padding:0;color:var(--accent)}
 [data-theme=dark] .moon,[data-theme=light] .sun,[lang=fa] .en,[lang=en] .fa{display:none}
 header{padding:64px 0;justify-content:space-between}
-header>div{flex:1;min-width:55%}
+header>.intro{flex:1;min-width:55%}
 header b{font-size:15px}
 header b:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--soft);margin-inline:5px 14px}
 h1{font-size:clamp(42px,6vw,72px);line-height:1.35;margin:14px 0}
 :lang(en) h1{letter-spacing:-.05em}
 p{color:var(--muted);margin:8px 0 24px;max-width:590px}
-header>svg{width:36%;stroke:var(--accent);background:radial-gradient(closest-side,var(--glow),transparent)}
+header>svg{width:34%;stroke:var(--accent);background:radial-gradient(closest-side,var(--glow),transparent)}
 header svg g#server{stroke:#007467}
 section{display:grid;grid-template-columns:24% 1fr;padding:36px;margin-bottom:18px;border:1px solid var(--line);border-radius:24px;background:var(--card)}
 h2,h3{font-size:19px;margin:0}
@@ -57,6 +57,44 @@ time{font-size:14px;font-weight:600}
 span{display:inline-block;background:var(--soft);padding:4px 12px;border-radius:8px;margin:3px;font-size:14px}
 @media(max-width:720px){section{display:block;padding:22px;border-radius:18px}h2{margin-bottom:18px}header>svg{display:none}header{padding:40px 4px}button{padding:0 10px;font-size:13px}nav{gap:6px}article{padding-inline-start:18px}h3{font-size:17px}}
 @media print{body{width:100%;font-size:11px;background:white}nav,header>svg,.links{display:none}header,section{padding:10px 0;margin:0;border:none}h1{font-size:30px}h2,h3{font-size:14px}p{margin:0 0 8px}span,time{font-size:11px}article{break-inside:avoid}}
+.intro{display:grid;grid-template-columns:100px 1fr;gap:0 24px;align-items:center}
+html[lang=fa] .intro>.fa,html[lang=en] .intro>.en{display:contents}
+.intro img{grid-row:1/3;object-fit:cover;border-radius:50%;outline:1px solid var(--accent);outline-offset:5px;margin-inline-start:5px}
+.intro b{grid-column:2;align-self:end}
+.intro h1{grid-column:2;align-self:start;margin:5px 0;font-size:clamp(36px,4.7vw,56px)}
+.intro p,.links{grid-column:1/-1}
+.intro p{margin-top:24px}
+aside{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 24px;padding:22px 0;background:var(--soft);border-radius:20px;text-align:center;color:var(--muted);font-size:14px}
+aside>div+div{border-inline-start:1px solid var(--line)}
+aside b{display:block;color:var(--accent);font-size:30px;line-height:1.4}
+@media(max-width:720px){
+.intro{grid-template-columns:76px 1fr;column-gap:18px}
+.intro img{width:72px;height:72px;outline-offset:3px}
+.intro h1{font-size:clamp(25px,6.6vw,36px)}
+.intro b{font-size:12px}
+header b:before{display:none}
+aside{font-size:12px;line-height:1.65;padding:16px 0}
+aside>div{padding:0 6px}
+aside b{font-size:23px}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-5px)}}
+
+header .intro,aside,section.reveal{animation:enter .55s cubic-bezier(.2,.7,.3,1) backwards}
+aside{animation-delay:.12s}
+header>svg{animation:float 6s ease-in-out infinite}
+#theme svg{transition:transform .35s ease}
+#theme:hover svg{transform:rotate(18deg)}
+#theme:active svg{transform:scale(.88)}
+body,section,button,.links a,aside,span,p,h2,time,header b,aside b,nav,article{transition:background-color .28s,color .28s,border-color .28s,transform .2s,box-shadow .25s}
+@media(hover:hover){
+button:hover,.links a:hover{transform:translateY(-2px);box-shadow:0 5px 14px #0001}
+section:hover{box-shadow:0 10px 32px #0000000a}
+span:hover{transform:translateY(-2px)}
+}
+}
+@media print{aside{display:none}.intro img{width:60px;height:60px}.intro{grid-template-columns:65px 1fr}.intro h1{font-size:28px}.intro p{margin:8px 0}}
 </style>
 <nav><strong dir="ltr">MN<i>.</i></strong><button onclick="print()"><bdi class="fa">چاپ / ذخیره PDF</bdi><bdi class="en">Print / Save PDF</bdi></button><button onclick="toggleLanguage()"><bdi class="fa">English</bdi><bdi class="en">فارسی</bdi></button><button id="theme" onclick="switchTheme()" aria-label="تغییر تم">
 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -65,7 +103,8 @@ span{display:inline-block;background:var(--soft);padding:4px 12px;border-radius:
 </svg></button></nav>
 <main>
 <header>
-<div>
+<div class="intro">
+<img src="portrait.png" width="100" height="100" alt="Mahdi Nosrati">
 <div class="fa"><b>کارشناس فناوری اطلاعات · تهران</b><h1>مهدی نصرتی</h1><p>روی راه‌اندازی و نگهداری شبکه، سرورها و سرویس‌های سازمانی کار می‌کنم. تمرکزم روی پایداری سرویس‌ها و ساده‌تر کردن دسترسی کاربران به ابزارهای کاری است.</p></div>
 <div class="en"><b>IT Specialist · Tehran</b><h1>Mahdi Nosrati</h1><p>I build and maintain networks, servers and enterprise services. My focus is keeping systems reliable and making everyday tools easier for people to access.</p></div>
 <div class="links"><a href="mailto:mahdinosrati07@gmail.com"><bdi class="fa">ارسال ایمیل ↗</bdi><bdi class="en">Email me ↗</bdi></a><a href="https://www.linkedin.com/in/mahdi-nosrati-2887a332a/">LinkedIn ↗</a></div>
@@ -76,6 +115,11 @@ span{display:inline-block;background:var(--soft);padding:4px 12px;border-radius:
 <use href="#server" y="58"/><use href="#server" y="18"/><use href="#server" y="-22"/>
 <g fill="#f8faf8"><circle cx="20" cy="80" r="6"/><circle cx="300" cy="80" r="6"/><circle cx="20" cy="225" r="6"/><circle cx="300" cy="225" r="6"/><circle cx="160" cy="12" r="6"/><circle cx="160" cy="262" r="6"/></g></svg>
 </header>
+<aside>
+<div><b dir="ltr" class="fa">۶</b><b class="en">6</b><div class="fa">شرکت با زیرساخت یکپارچه</div><div class="en">Subsidiaries connected</div></div>
+<div><b dir="ltr" class="fa">۶۰۰+</b><b class="en">600+</b><div class="fa">کاربر تحت پشتیبانی</div><div class="en">Users supported</div></div>
+<div><b dir="ltr" class="fa">۱۰۰+</b><b class="en">100+</b><div class="fa">ماشین مجازی تحت پایش</div><div class="en">Virtual machines monitored</div></div>
+</aside>
 <section class="fa"><h2>سوابق کاری</h2><div>
 <article><time>تیر ۱۴۰۵ تا امروز</time><h3>کارشناس فناوری اطلاعات · گروه بامداد خوارزمی</h3><p>برای یکپارچه‌سازی زیرساخت شش شرکت، دامنه و Active Directory جدید راه‌اندازی کردم. دسترسی از راه دور و پرتال مشترک تماس، گفت‌وگو و تبادل فایل را هم پیاده‌سازی کردم.</p></article>
 <article><time>اسفند ۱۴۰۳ تا آذر ۱۴۰۴</time><h3>کارشناس فناوری اطلاعات · ماهکس، گروه ماهان</h3><p>از بیش از ۶۰۰ کاربر در شعب سراسر کشور پشتیبانی کردم و در پایش و نگهداری دو اتاق سرور و بیش از ۱۰۰ ماشین مجازی نقش داشتم.</p></article>
@@ -90,6 +134,16 @@ span{display:inline-block;background:var(--soft);padding:4px 12px;border-radius:
 </main>
 <footer dir="ltr"><a href="mailto:mahdinosrati07@gmail.com">mahdinosrati07@gmail.com</a><a href="#" aria-label="Top">↑</a></footer>
 <script>
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting) continue
+   entry.target.classList.add('reveal')
+   observer.unobserve(entry.target)
+  }
+ })
+ document.querySelectorAll('section').forEach(section=>observer.observe(section))
+}
 function toggleLanguage(){
  const root=document.documentElement, english=root.lang==='fa'
  document.getElementById('theme').setAttribute('aria-label',english?'Toggle theme':'تغییر تم')
