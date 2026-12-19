@@ -137,6 +137,32 @@ html[dir=rtl] .groups>div>div{text-align:right}
 .project:hover svg{transform:scale(1.06)}
 }
 @media print{#projects{display:none}}
+.project{position:relative;display:flex;flex-direction:column}
+.project p{margin-bottom:16px}
+.details{align-self:flex-start;margin-top:auto;padding:0;gap:8px;height:30px;color:var(--accent);border:0;background:none}
+.details::after{content:"";position:absolute;inset:0;border-radius:20px}
+.details:hover,.details:focus-visible{transform:none;box-shadow:none;outline:none}
+.details:focus-visible::after{outline:3px solid var(--accent);outline-offset:3px}
+.project .details svg,.project:hover .details svg{margin:0;padding:0;background:none;width:18px;height:18px;transform:none}
+html[dir=rtl] .details svg{rotate:180deg}
+html:has(dialog[open]){overflow:hidden}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:0;width:min(92vw,540px);max-height:88dvh;box-shadow:0 24px 80px #0003;overscroll-behavior:contain}
+dialog::backdrop{background:#04121cb0;backdrop-filter:blur(5px)}
+.sheet{padding:clamp(20px,5vw,34px)}
+.sheet>div:first-child{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+#symbol svg{display:block;width:48px;height:48px;background:var(--soft);padding:11px;color:var(--accent);border-radius:14px}
+#dismiss{font:24px Arial;width:40px;height:40px;border-radius:50%;padding:0}
+.sheet h2{color:var(--ink);font-size:22px;margin:0}
+.sheet h3{font-size:15px;margin-bottom:8px}
+.sheet p{font-size:15px;margin:10px 0 20px}
+@media screen and (prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@keyframes shade{from{opacity:0}}
+dialog[open]{animation:rise .24s ease-out}
+dialog[open]::backdrop{animation:shade .24s ease-out}
+dialog[open].leaving{animation:rise .16s ease-in reverse}
+dialog[open].leaving::backdrop{animation:shade .16s ease-in reverse}
+}
 </style>
 <nav><strong dir="ltr">MN<i>.</i></strong><div class="jump"><a href="#projects"><bdi class="fa">پروژه‌ها</bdi><bdi class="en">Projects</bdi></a><a href="#work"><bdi class="fa">سوابق کاری</bdi><bdi class="en">Experience</bdi></a><a href="#skills"><bdi class="fa">مهارت‌ها</bdi><bdi class="en">Skills</bdi></a><a href="#education"><bdi class="fa">تحصیلات</bdi><bdi class="en">Education</bdi></a></div><button onclick="print()"><bdi class="fa">چاپ / ذخیره PDF</bdi><bdi class="en">Print / Save PDF</bdi></button><button onclick="toggleLanguage()"><bdi class="fa">English</bdi><bdi class="en">فارسی</bdi></button><button id="theme" onclick="switchTheme()" aria-label="تغییر تم">
 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -169,21 +195,25 @@ html[dir=rtl] .groups>div>div{text-align:right}
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z"/><circle cx="12" cy="10" r="2"/><path d="M12 12v4"/></svg>
 <h3 class="fa">مدیریت متمرکز دسترسی‌ها</h3><h3 class="en">Centralized access management</h3>
 <p class="fa">برای شش شرکت زیرمجموعه، دامنهٔ جدید و Active Directory را راه‌اندازی کردم تا حساب‌ها و مجوزهای کاربران از یک نقطه مدیریت شوند.</p><p class="en">I set up a new domain and Active Directory so administrators could manage accounts and permissions for six subsidiaries in one place.</p>
+<button class="details" aria-haspopup="dialog"><bdi class="fa">جزئیات پروژه</bdi><bdi class="en">View project</bdi><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
 </div>
 <div class="project" style="--delay:75ms">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16H3V4h15v4M8 9h13v10h-3v3l-5-3H8Z"/><path d="M12 14h.1m2.4 0h.1m2.4 0h.1"/></svg>
 <h3 class="fa">پرتال ارتباطات سازمانی</h3><h3 class="en">Internal communications portal</h3>
 <p class="fa">گفت‌وگو، تماس صوتی، تبادل فایل و فضای ذخیره‌سازی مشترک را در یک پرتال داخلی کنار هم آوردم.</p><p class="en">I brought chat, voice calls, file sharing and shared storage together in one internal portal.</p>
+<button class="details" aria-haspopup="dialog"><bdi class="fa">جزئیات پروژه</bdi><bdi class="en">View project</bdi><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
 </div>
 <div class="project" style="--delay:150ms">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="15" height="12" rx="2"/><path d="M9 16v4m-4 0h8M6 10h6m-3-3 3 3-3 3"/><rect x="15" y="10" width="7" height="11" rx="1.5"/><path d="M18 18h1"/></svg>
 <h3 class="fa">دسترسی از راه دور</h3><h3 class="en">Remote access</h3>
 <p class="fa">راهکار دسترسی از راه دور را در سطح گروه پیاده‌سازی کردم تا کارکنان بتوانند از خارج از محل کار به سرویس‌های سازمان وصل شوند.</p><p class="en">I deployed a group-wide remote access service so staff could connect to company systems while working off-site.</p>
+<button class="details" aria-haspopup="dialog"><bdi class="fa">جزئیات پروژه</bdi><bdi class="en">View project</bdi><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
 </div>
 <div class="project" style="--delay:225ms">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg>
 <h3 class="fa">نوسازی شبکهٔ شعب</h3><h3 class="en">Branch network upgrades</h3>
 <p class="fa">در شعب و شرکت‌های زیرمجموعه، زیرساخت شبکه را بازسازی و تجهیزات را به‌روز کردم.</p><p class="en">I rebuilt network infrastructure and upgraded equipment across the group’s branches and subsidiaries.</p>
+<button class="details" aria-haspopup="dialog"><bdi class="fa">جزئیات پروژه</bdi><bdi class="en">View project</bdi><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
 </div>
 </div></section>
 <div id="work"></div><section class="fa"><h2>سوابق کاری</h2><div>
@@ -199,7 +229,68 @@ html[dir=rtl] .groups>div>div{text-align:right}
 <section class="en"><h2>Education & languages</h2><div>Associate and bachelor’s degrees in Software Engineering<br>Islamic Azad University, Shahriar · 2018–2022<br>Turkish — Advanced · English — Upper intermediate</div></section>
 </main>
 <footer dir="ltr"><a href="mailto:mahdinosrati07@gmail.com">mahdinosrati07@gmail.com</a><a href="#" aria-label="Top">↑</a></footer>
+<dialog id="projectDialog" aria-labelledby="projectTitle">
+<div class="sheet">
+<div><div id="symbol"></div><button id="dismiss" autofocus>×</button></div>
+<h2 id="projectTitle"></h2><p></p>
+<h3 class="fa">فناوری‌ها و خدمات</h3><h3 class="en">Technologies & services</h3>
+<div id="tech"></div>
+</div></dialog>
 <script>
+const projects=[
+ [
+ ["برای مدیریت کاربران شش شرکت، دامنهٔ جدیدی راه‌اندازی کردم. با پیاده‌سازی Active Directory، حساب‌های کاربری و مجوزهای دسترسی شرکت‌های زیرمجموعه در یک ساختار مشترک مدیریت شدند.","Active Directory","دامنهٔ سازمانی"],
+ ["I set up a new domain for six subsidiaries and deployed Active Directory. This gave the group a single directory for managing user accounts and access permissions.","Active Directory","Domain services"]
+ ],
+ [
+ ["پرتال داخلی را برای ارتباط و همکاری تیم‌ها راه‌اندازی کردم. کارکنان می‌توانستند در همان محیط با هم گفت‌وگو کنند، تماس صوتی بگیرند و فایل‌ها را در فضای مشترک در اختیار همکارانشان بگذارند.","پیام‌رسانی داخلی","تماس صوتی","ذخیره‌سازی مشترک"],
+ ["I deployed an internal portal that brought team conversations and file sharing together. Staff could message colleagues, make voice calls and share documents through a common storage space.","Messaging","Voice calls","Shared storage"]
+ ],
+ [
+ ["برای کارکنانی که خارج از محل کار به سرویس‌های داخلی نیاز داشتند، راهکار دسترسی از راه دور را در سطح گروه مستقر کردم. تمرکز این بخش از پروژه بر دسترسی کاربران به منابع سازمانی از بیرون شرکت بود.","دسترسی از راه دور","سرویس‌های شبکه"],
+ ["I deployed a remote access solution across the group so employees working away from the office could reach internal services and company resources.","Remote access","Network services"]
+ ],
+ [
+ ["در جریان یکپارچه‌سازی زیرساخت گروه، روی بازسازی شبکهٔ شعب و نوسازی تجهیزات شرکت‌های زیرمجموعه کار کردم. این بخش از پروژه زیرساخت ارتباطی محل‌های مختلف گروه را پوشش می‌داد.","تجهیزات شبکه","زیرساخت ارتباطی"],
+ ["As part of the group’s infrastructure integration, I rebuilt branch networks and upgraded network equipment at subsidiary sites. The work covered connectivity infrastructure across multiple locations.","Network equipment","Branch connectivity"]
+ ]
+]
+const modal=document.querySelector('#projectDialog')
+const dismiss=document.querySelector('#dismiss')
+const cards=document.querySelectorAll('.project')
+function labelCards(){
+ cards.forEach(card=>{
+  const lang=root.lang
+  card.querySelector('button').setAttribute('aria-label',card.querySelector('bdi.'+lang).textContent+' — '+card.querySelector('h3.'+lang).textContent)
+ })
+}
+labelCards()
+cards.forEach((card,i)=>card.querySelector('button').addEventListener('click',()=>{
+ const fa=root.lang==='fa'
+ const [summary,...tags]=projects[i][fa?0:1]
+ modal.querySelector('#symbol').replaceChildren(card.querySelector('svg').cloneNode(true))
+ modal.querySelector('h2').textContent=card.querySelector('h3.'+root.lang).textContent
+ modal.querySelector('p').textContent=summary
+ modal.querySelector('#tech').replaceChildren(...tags.map(tag=>{
+  const chip=document.createElement('span')
+  chip.dir='auto'
+  chip.textContent=tag
+  return chip
+ }))
+ dismiss.setAttribute('aria-label',fa?'بستن':'Close')
+ modal.showModal()
+}))
+function hideProject(){
+ if(!modal.open||modal.classList.contains('leaving'))return
+ modal.classList.add('leaving')
+ Promise.allSettled(modal.getAnimations().map(a=>a.finished)).then(()=>{
+  modal.close()
+  modal.classList.remove('leaving')
+ })
+}
+dismiss.onclick=hideProject
+modal.oncancel=e=>{e.preventDefault();hideProject()}
+modal.onclick=e=>{if(e.target===modal)hideProject()}
 if('IntersectionObserver' in window){
  const observer=new IntersectionObserver(entries=>{
   for(const entry of entries){
@@ -215,6 +306,7 @@ function toggleLanguage(){
  document.getElementById('theme').setAttribute('aria-label',english?'Toggle theme':'تغییر تم')
  root.lang=english?'en':'fa'
  root.dir=english?'ltr':'rtl'
+ labelCards()
 }
 </script>
 </html>
