@@ -368,7 +368,7 @@ body{isolation:isolate}
 #viewer button:disabled{opacity:.42;cursor:default}
 .tools{justify-content:center;direction:ltr}
 #viewer #resetZoom{font-size:14px;min-width:76px;font-variant-numeric:tabular-nums}
-#stage{height:min(62vw,calc(92dvh - 130px),600px);overflow:hidden;background:var(--bg);touch-action:none;user-select:none;cursor:zoom-in;direction:ltr}
+#stage{height:min(62vw,calc(92dvh - 202px),600px);overflow:hidden;background:var(--bg);touch-action:none;user-select:none;cursor:zoom-in;direction:ltr}
 #stage img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
 #stage.zoomed{cursor:grab}
 #stage.zoomed:active{cursor:grabbing}
@@ -384,6 +384,21 @@ body{isolation:isolate}
 #position{direction:ltr;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
 #certTitle{margin-inline-end:auto}
 @media(max-width:370px){#viewer #resetZoom{min-width:54px;padding:0 4px}.view-head{gap:6px;padding:8px}#certTitle{font-size:14px}}
+.thumbs{display:flex;gap:10px;justify-content:safe center;padding:5px 12px 14px;overflow-x:auto;scrollbar-width:thin}
+#viewer .thumb{width:82px;height:58px;flex:none;padding:3px;border:2px solid transparent;border-radius:10px;background:var(--bg);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block;border-radius:5px}
+#viewer .thumb[aria-current]{border-color:#16a34a;box-shadow:0 0 0 2px #16a34a26}
+[data-theme=dark] #viewer .thumb[aria-current]{border-color:#4ade80}
+#viewer .thumb:hover{transform:none;background:var(--soft)}
+#viewer .thumb:focus-visible{outline-offset:1px}
+@media(max-width:480px),(max-height:520px){
+.thumbs{gap:7px;padding:4px 8px 10px}
+#viewer .thumb{width:66px;height:48px;padding:2px}
+}
+@media(max-height:520px){
+#viewer .tools,.view-head{padding-block:3px}
+#stage{height:calc(94dvh - 165px)}
+}
 </style>
 <canvas id="network" aria-hidden="true"></canvas><div id="top"></div><div class="reading" aria-hidden="true"></div><nav><img class="monogram" src="./mn.svg" width="40" height="40" alt="MN"><div class="jump"><a href="#projects"><bdi class="fa">پروژه‌ها</bdi><bdi class="en">Projects</bdi></a><a href="#work"><bdi class="fa">سوابق کاری</bdi><bdi class="en">Experience</bdi></a><a href="#skills"><bdi class="fa">مهارت‌ها</bdi><bdi class="en">Skills</bdi></a><a href="#certificates"><bdi class="fa">گواهینامه‌ها</bdi><bdi class="en">Certificates</bdi></a><a href="#education"><bdi class="fa">تحصیلات</bdi><bdi class="en">Education</bdi></a><a href="#contact"><bdi class="fa">تماس</bdi><bdi class="en">Contact</bdi></a></div><button onclick="print()"><bdi class="fa">چاپ / ذخیره PDF</bdi><bdi class="en">Print / Save PDF</bdi></button><button onclick="toggleLanguage()"><bdi class="fa">English</bdi><bdi class="en">فارسی</bdi></button><button id="theme" onclick="switchTheme()" aria-label="تغییر تم">
 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -795,6 +810,26 @@ sizeMenu()
  }
  const figures=Array.from(document.querySelectorAll('.cert-grid figure'))
  const tools=viewer.querySelector('.tools')
+ const strip=document.createElement('div')
+ strip.className='thumbs'
+ viewer.append(strip)
+ const thumbs=figures.map((figure,i)=>{
+  const thumb=document.createElement('button')
+  thumb.className='thumb'
+  const img=figure.querySelector('img').cloneNode()
+  img.loading='eager'
+  img.alt=''
+  thumb.append(img)
+  thumb.onclick=()=>{
+   if(i!==index&&!points.size)showCertificate(i,Math.sign(i-index)*(root.dir==='rtl'?-1:1))
+  }
+  strip.append(thumb)
+  return thumb
+ })
+ function centerThumb(){
+  const item=thumbs[index].getBoundingClientRect(),box=strip.getBoundingClientRect()
+  strip.scrollLeft+=item.left+item.width/2-box.left-box.width/2
+ }
  const counter=document.createElement('output')
  counter.id='position'
  viewer.querySelector('h2').after(counter)
@@ -802,6 +837,11 @@ sizeMenu()
  let index=0,swipe=null,slide
  function showCertificate(i,side=0){
   index=(i+figures.length)%figures.length
+  thumbs.forEach((thumb,n)=>{
+   if(n===index)thumb.setAttribute('aria-current','true')
+   else thumb.removeAttribute('aria-current')
+  })
+  if(viewer.open)centerThumb()
   const figure=figures[index]
   const title=figure.querySelector('button').getAttribute('aria-label')
   viewer.querySelector('h2').textContent=picture.alt=title
@@ -838,6 +878,7 @@ sizeMenu()
   figure.append(button)
   function label(){
    const name=figure.querySelector('b.'+root.lang).textContent
+   thumbs[i].setAttribute('aria-label',(root.lang==='fa'?'نمایش نمونهٔ ':'Show sample — ')+name)
    button.setAttribute('aria-label',(root.lang==='fa'?'نمایش نمونهٔ ':'View sample — ')+name)
   }
   label()
@@ -851,6 +892,7 @@ sizeMenu()
    ;[close,less,reset,more].forEach((b,i)=>{b.title=labels[i];b.setAttribute('aria-label',labels[i])})
    zoom(1)
    viewer.showModal()
+   centerThumb()
   }
  })
  function hide(){
