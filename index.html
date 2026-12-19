@@ -355,6 +355,28 @@ body{isolation:isolate}
 @media(max-width:1020px){nav{gap:6px;padding:8px}.jump{order:5;width:100%;justify-content:space-evenly}}
 @media(max-width:470px){.jump{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.jump a{font-size:12px;padding:3px}}
 @media print{#certificates{display:none}}
+.cert-grid figure{position:relative}
+.preview{position:absolute;inset:10px 10px auto auto;width:36px;height:36px;padding:0;border-radius:50%;box-shadow:0 2px 8px #0001}
+
+.cert-grid figure:hover{border-color:var(--accent)}
+.cert-grid figure{cursor:zoom-in}
+#viewer{width:min(94vw,920px);max-height:96dvh;border-radius:18px}
+.view-head,.tools{display:flex;align-items:center;gap:8px;padding:10px 14px}
+.view-head{justify-content:space-between}
+.view-head h2{margin:0;font-size:16px}
+#viewer button{height:38px;min-width:38px;padding:0 9px;font-size:20px}
+#viewer button:disabled{opacity:.42;cursor:default}
+.tools{justify-content:center;direction:ltr}
+#viewer #resetZoom{font-size:14px;min-width:76px;font-variant-numeric:tabular-nums}
+#stage{height:min(62vw,calc(92dvh - 130px),600px);overflow:hidden;background:var(--bg);touch-action:none;user-select:none;cursor:zoom-in;direction:ltr}
+#stage img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#stage.zoomed{cursor:grab}
+#stage.zoomed:active{cursor:grabbing}
+@media(prefers-reduced-motion:no-preference){
+#stage:not(.dragging) img{transition:transform .18s ease-out}
+.cert-grid figure{transition:border-color .2s,box-shadow .2s}
+.cert-grid figure:hover{box-shadow:0 5px 16px #0001}
+}
 </style>
 <canvas id="network" aria-hidden="true"></canvas><div id="top"></div><div class="reading" aria-hidden="true"></div><nav><img class="monogram" src="./mn.svg" width="40" height="40" alt="MN"><div class="jump"><a href="#projects"><bdi class="fa">پروژه‌ها</bdi><bdi class="en">Projects</bdi></a><a href="#work"><bdi class="fa">سوابق کاری</bdi><bdi class="en">Experience</bdi></a><a href="#skills"><bdi class="fa">مهارت‌ها</bdi><bdi class="en">Skills</bdi></a><a href="#certificates"><bdi class="fa">گواهینامه‌ها</bdi><bdi class="en">Certificates</bdi></a><a href="#education"><bdi class="fa">تحصیلات</bdi><bdi class="en">Education</bdi></a><a href="#contact"><bdi class="fa">تماس</bdi><bdi class="en">Contact</bdi></a></div><button onclick="print()"><bdi class="fa">چاپ / ذخیره PDF</bdi><bdi class="en">Print / Save PDF</bdi></button><button onclick="toggleLanguage()"><bdi class="fa">English</bdi><bdi class="en">فارسی</bdi></button><button id="theme" onclick="switchTheme()" aria-label="تغییر تم">
 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -521,6 +543,11 @@ body{isolation:isolate}
 </main>
 <footer><div class="signature"><img class="monogram" src="./mn.svg" width="40" height="40" alt="MN"><bdi class="fa">مهدی نصرتی</bdi><bdi class="en">Mahdi Nosrati</bdi></div>
 <a class="up" href="#top"><bdi class="fa">بازگشت به بالا</bdi><bdi class="en">Back to top</bdi><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true"><path d="M10 17V3m-6 6 6-6 6 6"/></svg></a></footer>
+<dialog id="viewer" aria-labelledby="certTitle">
+<div class="view-head"><h2 id="certTitle"></h2><button id="closeView" autofocus>×</button></div>
+<div id="stage"><img alt="" draggable="false"></div>
+<div class="tools"><button id="less">−</button><button id="resetZoom">100%</button><button id="more">+</button></div>
+</dialog>
 <dialog id="projectDialog" aria-labelledby="projectTitle">
 <div class="sheet">
 <div><div id="symbol"></div><button id="dismiss" autofocus>×</button></div>
@@ -733,6 +760,122 @@ sizeMenu()
  new MutationObserver(restart).observe(root,{attributes:true,attributeFilter:['data-theme']})
  new ResizeObserver(resize).observe(canvas)
  resize()
+})()
+</script>
+<script>
+(()=>{
+ const viewer=document.querySelector('#viewer')
+ const stage=viewer.querySelector('#stage'), picture=stage.querySelector('img')
+ const [close,less,reset,more]=viewer.querySelectorAll('button')
+ const points=new Map()
+ let scale=1,x=0,y=0,moved=false
+ function render(){
+  const limitX=stage.clientWidth*(scale-1)/2, limitY=stage.clientHeight*(scale-1)/2
+  x=Math.max(-limitX,Math.min(limitX,x))
+  y=Math.max(-limitY,Math.min(limitY,y))
+  picture.style.transform='translate('+x+'px,'+y+'px) scale('+scale+')'
+  stage.classList.toggle('zoomed',scale>1)
+  reset.textContent=Math.round(scale*100)+'%'
+  less.disabled=scale<=1
+  more.disabled=scale>=4
+ }
+ function zoom(next,dx=0,dy=0){
+  const before=scale
+  scale=Math.max(1,Math.min(4,next))
+  x=dx+(x-dx)*scale/before
+  y=dy+(y-dy)*scale/before
+  render()
+ }
+ document.querySelectorAll('.cert-grid figure').forEach(figure=>{
+  const button=document.createElement('button')
+  button.className='preview'
+  button.setAttribute('aria-haspopup','dialog')
+  button.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg>'
+  figure.append(button)
+  function label(){
+   const name=figure.querySelector('b.'+root.lang).textContent
+   button.setAttribute('aria-label',(root.lang==='fa'?'نمایش نمونهٔ ':'View sample — ')+name)
+  }
+  label()
+  new MutationObserver(label).observe(root,{attributes:true,attributeFilter:['lang']})
+  figure.onclick=()=>{
+   button.focus({preventScroll:true})
+   const title=button.getAttribute('aria-label')
+   viewer.querySelector('h2').textContent=picture.alt=title
+   picture.src=figure.querySelector('img').src
+   const labels=root.lang==='fa'?['بستن','کوچک‌نمایی','اندازهٔ اولیه','بزرگ‌نمایی']:['Close','Zoom out','Reset zoom','Zoom in']
+   ;[close,less,reset,more].forEach((b,i)=>{b.title=labels[i];b.setAttribute('aria-label',labels[i])})
+   zoom(1)
+   viewer.showModal()
+  }
+ })
+ function hide(){
+  if(viewer.classList.contains('leaving'))return
+  viewer.classList.add('leaving')
+  Promise.allSettled(viewer.getAnimations().map(a=>a.finished)).then(()=>{
+   viewer.close()
+   viewer.classList.remove('leaving')
+   points.clear()
+   stage.classList.remove('dragging')
+  })
+ }
+ close.onclick=hide
+ viewer.oncancel=e=>{e.preventDefault();hide()}
+ viewer.onclick=e=>{if(e.target===viewer)hide()}
+ less.onclick=()=>zoom(scale-.5)
+ more.onclick=()=>zoom(scale+.5)
+ reset.onclick=()=>zoom(1)
+ viewer.onkeydown=e=>{
+  if(e.ctrlKey||e.metaKey)return
+  if(['+','=','-','0'].includes(e.key))zoom(e.key==='0'?1:scale+(e.key==='-'?-.5:.5))
+  if(e.key.startsWith('Arrow')){
+   e.preventDefault()
+   x+=e.key==='ArrowLeft'?40:e.key==='ArrowRight'?-40:0
+   y+=e.key==='ArrowUp'?40:e.key==='ArrowDown'?-40:0
+   render()
+  }
+ }
+ function offset(e){
+  const r=stage.getBoundingClientRect()
+  return [e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2]
+ }
+ stage.onwheel=e=>{
+  if(e.ctrlKey)return
+  e.preventDefault()
+  zoom(scale*Math.exp(-e.deltaY*.002),...offset(e))
+ }
+ stage.onpointerdown=e=>{
+  if(e.button!==0||points.size>=2)return
+  stage.setPointerCapture(e.pointerId)
+  points.set(e.pointerId,offset(e))
+  moved=points.size>1
+ }
+ function distance(){
+  const [a,b]=points.values()
+  return Math.hypot(a[0]-b[0],a[1]-b[1])
+ }
+ stage.onpointermove=e=>{
+  const prev=points.get(e.pointerId)
+  if(!prev)return
+  const next=offset(e),dx=next[0]-prev[0],dy=next[1]-prev[1]
+  if(!moved&&Math.hypot(dx,dy)<4)return
+  moved=true
+  stage.classList.add('dragging')
+  const old=points.size===2?distance():0
+  points.set(e.pointerId,next)
+  if(old>0){
+   const [a,b]=points.values()
+   zoom(scale*distance()/old,(a[0]+b[0])/2,(a[1]+b[1])/2)
+  }else{x+=dx;y+=dy;render()}
+ }
+ stage.onpointerup=stage.onpointercancel=e=>{
+  if(!points.delete(e.pointerId))return
+  if(!points.size){
+   stage.classList.remove('dragging')
+   if(!moved&&e.type==='pointerup')zoom(scale===1?2:1,...offset(e))
+  }
+ }
+ new ResizeObserver(render).observe(stage)
 })()
 </script>
 </html>
