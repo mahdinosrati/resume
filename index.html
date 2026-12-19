@@ -163,6 +163,41 @@ dialog[open]::backdrop{animation:shade .24s ease-out}
 dialog[open].leaving{animation:rise .16s ease-in reverse}
 dialog[open].leaving::backdrop{animation:shade .16s ease-in reverse}
 }
+#skills{display:block}
+#skills h2{margin-bottom:20px}
+#skills .domain{padding:20px;border:1px solid var(--line);border-radius:16px;text-align:start}
+#skills .skill{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:6px 12px;margin-top:18px;text-align:start;line-height:1.45}
+.skill svg{grid-row:1/3;background:var(--soft);color:var(--accent);border-radius:11px;width:38px;height:38px;padding:8px}
+.skill bdi{font-size:15px;font-weight:600;justify-self:start}
+.skill small{font-size:13px;color:var(--muted)}
+.track{grid-column:2/-1;height:6px;background:var(--line);border-radius:6px;mask:linear-gradient(to right,#000 calc(100% - 2px),transparent 0) 0 0/25% 100%}
+.track:before{content:"";display:block;width:var(--fill);background:var(--accent);height:100%;transform-origin:left}
+html[dir=rtl] .track:before{transform-origin:right}
+@media screen and (prefers-reduced-motion:no-preference){
+@keyframes fillSkill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.skill.reveal .track:before{animation:fillSkill .8s cubic-bezier(.22,.7,.25,1) calc(var(--step)*70ms) backwards}
+.skill svg{transition:transform .25s}
+.skill:hover svg{transform:translateY(-2px)}
+}
+@media(max-width:540px){
+#skills{padding:16px}
+#skills .domain{padding:14px 0;border:none;border-top:1px solid var(--line);border-radius:0}
+#skills .groups{gap:4px}
+#skills .skill{column-gap:8px;grid-template-columns:32px 1fr auto}
+.skill svg{width:32px;height:32px;padding:6px}
+.skill bdi{font-size:14px}
+.skill small{font-size:12px}
+}
+@media print{
+#skills{display:grid}
+#skills .domain{padding:0;border:0}
+#skills .skill{display:inline;line-height:1.4;margin:0}
+.skill svg,.track{display:none}
+.skill bdi,.skill small{font-size:9px}
+.skill small:before{content:" ("}
+.skill small:after{content:") "}
+#skills h3{margin:0}
+}
 </style>
 <nav><strong dir="ltr">MN<i>.</i></strong><div class="jump"><a href="#projects"><bdi class="fa">پروژه‌ها</bdi><bdi class="en">Projects</bdi></a><a href="#work"><bdi class="fa">سوابق کاری</bdi><bdi class="en">Experience</bdi></a><a href="#skills"><bdi class="fa">مهارت‌ها</bdi><bdi class="en">Skills</bdi></a><a href="#education"><bdi class="fa">تحصیلات</bdi><bdi class="en">Education</bdi></a></div><button onclick="print()"><bdi class="fa">چاپ / ذخیره PDF</bdi><bdi class="en">Print / Save PDF</bdi></button><button onclick="toggleLanguage()"><bdi class="fa">English</bdi><bdi class="en">فارسی</bdi></button><button id="theme" onclick="switchTheme()" aria-label="تغییر تم">
 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -224,7 +259,76 @@ dialog[open].leaving::backdrop{animation:shade .16s ease-in reverse}
 <article><time>Jun 2026 – Present</time><h3>Bamdad Kharazmi Group</h3><div class="role">IT Expert</div><ul><li>Deployed a new domain and Active Directory to manage user accounts and permissions across six subsidiaries.</li><li>Rolled out remote access and an internal portal for calls, messaging and shared files.</li><li>Modernized network infrastructure across branches and subsidiaries.</li></ul></article>
 <article><time>Feb – Nov 2025</time><h3>Mahex, Mahan Cargo</h3><div class="role">IT Specialist</div><ul><li>Resolved hardware, software and network issues for more than 600 users across branches nationwide.</li><li>Helped monitor and maintain two server rooms and over 100 virtual machines while deploying new IT services.</li></ul></article>
 <article><time>Jan 2020 – Dec 2022</time><h3>Paya Studio</h3><div class="role">Helpdesk</div><ul><li>Installed servers, network cabling and CCTV systems.</li><li>Troubleshot network, hardware and software issues for approximately 15 clients.</li></ul></article></div></section>
-<section id="skills"><h2 class="fa">مهارت‌های فنی</h2><h2 class="en">Technical skills</h2><div class="groups"><div><h3 class="fa">شبکه و ارتباطات</h3><h3 class="en">Networking</h3><div dir="ltr"><span>DNS</span><span>DHCP</span><span>VoIP</span><span>CCNA</span><span>MTCNA</span><span>MTCRE</span><span>Network+</span></div></div><div><h3 class="fa">سیستم‌ها و دسترسی</h3><h3 class="en">Systems & identity</h3><div dir="ltr"><span>Windows Server</span><span>Active Directory</span><span>Linux</span><span>macOS</span></div></div><div><h3 class="fa">مجازی‌سازی و پشتیبان‌گیری</h3><h3 class="en">Virtualization & backup</h3><div dir="ltr"><span>VMware ESX</span><span>Veeam</span></div></div><div><h3 class="fa">امنیت و پشتیبانی</h3><h3 class="en">Security & support</h3><div dir="ltr"><span>Security+</span><span>A+</span></div></div></div></section><div id="education"></div>
+<section id="skills"><h2 class="fa">مهارت‌های فنی</h2><h2 class="en">Technical skills</h2><div class="groups">
+<div class="domain"><h3 class="fa">شبکه و مسیریابی</h3><h3 class="en">Networking & routing</h3>
+<div class="skill" style="--step:0;--fill:75%">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-4m3 6V8m3 11V5m3 9v-4m3 9V5m3 11V8m3 6v-4"/></svg>
+<bdi dir="ltr">CCNA</bdi><small class="fa">پیشرفته</small><small class="en">Advanced</small>
+<div class="track" aria-hidden="true"></div></div>
+<div class="skill" style="--step:1;--fill:75%">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h18v6H3zM6 17h1m3 0h1m1-6V7M8 9a5 5 0 0 1 8 0M5 6q7-7 14 0"/></svg>
+<bdi dir="ltr">MTCNA</bdi><small class="fa">پیشرفته</small><small class="en">Advanced</small>
+<div class="track" aria-hidden="true"></div></div>
+<div class="skill" style="--step:2;--fill:75%">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v4h-4zM3 17h5v4H3zm13 0h5v4h-5zM12 7v5m-7 5v-5h14v5M19 3v5m-2.5-2.5h5"/></svg>
+<bdi dir="ltr">Network+</bdi><small class="fa">پیشرفته</small><small class="en">Advanced</small>
+<div class="track" aria-hidden="true"></div></div>
+<div class="skill" style="--step:3;--fill:50%">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17l-4-4m4 4-4 4M21 17H4l4 4m-4-4 4-4"/></svg>
+<bdi dir="ltr">MTCRE</bdi><small class="fa">متوسط</small><small class="en">Intermediate</small>
+<div class="track" aria-hidden="true"></div></div>
+</div>
+<div class="domain"><h3 class="fa">سیستم‌ها و دسترسی</h3><h3 class="en">Systems & identity</h3>
+<div class="skill" style="--step:0;--fill:75%">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM13 3l-3 11h4l1 7M7 8v2m10-2v2M7 16q5 3 10 0"/></svg>
+<bdi dir="ltr">macOS</bdi><small class="fa">پیشرفته</small><small class="en">Advanced</small>
+<div class="track" aria-hidden="true"></div></div>
+<div class="skill" style="--step:1;--fill:50%">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10V7a4 4 0 0 1 8 0v3q8 11-4 11T8 10M10 8v.4m4-.4v.4M10 11l2 1 2-1M7 18l-4 2 4 1m10-3 4 2-4 1"/></svg>
+<bdi dir="ltr">Linux</bdi><small class="fa">متوسط</small><small class="en">Intermediate</small>
+<div class="track" aria-hidden="true"></div></div>
+<div class="skill" style="--step:2;--fill:50%">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l8-1v7H3zM14 4l7-1v8h-7zM3 14h8v6l-8-1zM14 14h7v7l-7-1z"/></svg>
+<bdi dir="ltr">Windows Server</bdi><small class="fa">متوسط</small><small class="en">Intermediate</small>
+<div class="track" aria-hidden="true"></div></div>
+<div class="skill" style="--step:3;--fill:50%">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 6-9 6-9-6zM3 8v8l9 6 9-6V8M12 14v8M8 8l4-3 4 3-4 3z"/></svg>
+<bdi dir="ltr">Active Directory</bdi><small class="fa">متوسط</small><small class="en">Intermediate</small>
+<div class="track" aria-hidden="true"></div></div>
+</div>
+<div class="domain"><h3 class="fa">سرویس‌ها و مجازی‌سازی</h3><h3 class="en">Services & virtualization</h3>
+<div class="skill" style="--step:0;--fill:50%">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3q-8 9 0 18 8-9 0-18"/></svg>
+<bdi dir="ltr">DNS</bdi><small class="fa">متوسط</small><small class="en">Intermediate</small>
+<div class="track" aria-hidden="true"></div></div>
+<div class="skill" style="--step:1;--fill:50%">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v6H5zM8 6h1m3 3v5M3 14h18M5 14v4m14-4v4M3 18h4v3H3zm14 0h4v3h-4z"/></svg>
+<bdi dir="ltr">DHCP</bdi><small class="fa">متوسط</small><small class="en">Intermediate</small>
+<div class="track" aria-hidden="true"></div></div>
+<div class="skill" style="--step:2;--fill:50%">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h12v12H3zM9 9h12v12H9z"/></svg>
+<bdi dir="ltr">VMware ESX</bdi><small class="fa">متوسط</small><small class="en">Intermediate</small>
+<div class="track" aria-hidden="true"></div></div>
+<div class="skill" style="--step:3;--fill:50%">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4Q5 23 3 4zM14 3q7 0 7 7m-7-3q3 0 3 3"/></svg>
+<bdi dir="ltr">VoIP</bdi><small class="fa">متوسط</small><small class="en">Intermediate</small>
+<div class="track" aria-hidden="true"></div></div>
+</div>
+<div class="domain"><h3 class="fa">امنیت، پشتیبانی و پشتیبان‌گیری</h3><h3 class="en">Security, support & backup</h3>
+<div class="skill" style="--step:0;--fill:75%">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM12 8v8m-4-4h8"/></svg>
+<bdi dir="ltr">Security+</bdi><small class="fa">پیشرفته</small><small class="en">Advanced</small>
+<div class="track" aria-hidden="true"></div></div>
+<div class="skill" style="--step:1;--fill:75%">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h20v14H2zM12 18v3m-4 0h8M6 14l3-7 3 7m-5-2h4m6-4v5m-2.5-2.5h5"/></svg>
+<bdi dir="ltr">A+</bdi><small class="fa">پیشرفته</small><small class="en">Advanced</small>
+<div class="track" aria-hidden="true"></div></div>
+<div class="skill" style="--step:2;--fill:50%">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a9 9 0 1 1-1 10M4 2v5h5M8 10l4 6 5-8"/></svg>
+<bdi dir="ltr">Veeam</bdi><small class="fa">متوسط</small><small class="en">Intermediate</small>
+<div class="track" aria-hidden="true"></div></div>
+</div>
+</div></section><div id="education"></div>
 <section class="fa"><h2>تحصیلات و زبان‌ها</h2><div>کاردانی و کارشناسی مهندسی نرم‌افزار · دانشگاه آزاد اسلامی شهریار، ۱۳۹۷ تا ۱۴۰۱<br>ترکی پیشرفته · انگلیسی بالاتر از متوسط</div></section>
 <section class="en"><h2>Education & languages</h2><div>Associate and bachelor’s degrees in Software Engineering<br>Islamic Azad University, Shahriar · 2018–2022<br>Turkish — Advanced · English — Upper intermediate</div></section>
 </main>
@@ -299,7 +403,7 @@ if('IntersectionObserver' in window){
    observer.unobserve(entry.target)
   }
  })
- document.querySelectorAll('section:not(#projects), .project').forEach(section=>observer.observe(section))
+ document.querySelectorAll('section:not(#projects), .project, .skill').forEach(section=>observer.observe(section))
 }
 function toggleLanguage(){
  const root=document.documentElement, english=root.lang==='fa'
