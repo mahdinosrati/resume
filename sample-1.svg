@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320">
+<rect width="480" height="320" fill="#e2f5ee"/>
+<rect x="22" y="22" width="436" height="276" rx="8" fill="#fff" stroke="#006957" stroke-opacity=".35" stroke-width="2"/>
+<path d="M22 30Q22 22 30 22H155L22 117Z M458 290Q458 298 450 298H325L458 203Z" fill="#006957"/>
+<g stroke="#006957" stroke-width="4" stroke-linecap="round" fill="none" stroke-linejoin="round">
+<circle cx="240" cy="96" r="46" fill="#e2f5ee" stroke="none"/>
+<path transform="translate(240 96)" d="M-10 -25H10V-9H-10Z M0 -9V3 M-20 13V3H20V13 M-28 13H-12V26H-28Z M12 13H28V26H12Z"/>
+<path opacity=".2" d="M98 206H382M135 222H345"/>
+</g>
+<g text-anchor="middle" fill="#006957" font-family="Arial,sans-serif" font-weight="bold">
+<text x="240" y="179" font-size="26">NETWORKING</text>
+<text x="240" y="266" font-size="22" letter-spacing="5">SAMPLE</text>
+</g></svg>

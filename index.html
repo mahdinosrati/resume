@@ -343,8 +343,20 @@ nav .monogram{width:32px;height:32px;margin-inline-start:4px}
 body{isolation:isolate}
 #network{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,#000,rgba(0,0,0,.52) 32%,rgba(0,0,0,.52) 68%,#000)}
 @media print,(forced-colors:active){#network{display:none}}
+#certificates{display:block}
+#certificates p{max-width:none;font-size:14px}
+.cert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cert-grid figure{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.cert-grid img{display:block;width:100%;height:auto}
+[data-theme=dark] .cert-grid img{filter:brightness(.82)}
+.cert-grid figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:14px;font-size:15px}
+.cert-grid small{border-radius:12px;padding:1px 9px;background:var(--soft);color:var(--accent)}
+@media(max-width:720px){.cert-grid{grid-template-columns:1fr}}
+@media(max-width:1020px){nav{gap:6px;padding:8px}.jump{order:5;width:100%;justify-content:space-evenly}}
+@media(max-width:470px){.jump{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.jump a{font-size:12px;padding:3px}}
+@media print{#certificates{display:none}}
 </style>
-<canvas id="network" aria-hidden="true"></canvas><div id="top"></div><div class="reading" aria-hidden="true"></div><nav><img class="monogram" src="./mn.svg" width="40" height="40" alt="MN"><div class="jump"><a href="#projects"><bdi class="fa">پروژه‌ها</bdi><bdi class="en">Projects</bdi></a><a href="#work"><bdi class="fa">سوابق کاری</bdi><bdi class="en">Experience</bdi></a><a href="#skills"><bdi class="fa">مهارت‌ها</bdi><bdi class="en">Skills</bdi></a><a href="#education"><bdi class="fa">تحصیلات</bdi><bdi class="en">Education</bdi></a><a href="#contact"><bdi class="fa">تماس</bdi><bdi class="en">Contact</bdi></a></div><button onclick="print()"><bdi class="fa">چاپ / ذخیره PDF</bdi><bdi class="en">Print / Save PDF</bdi></button><button onclick="toggleLanguage()"><bdi class="fa">English</bdi><bdi class="en">فارسی</bdi></button><button id="theme" onclick="switchTheme()" aria-label="تغییر تم">
+<canvas id="network" aria-hidden="true"></canvas><div id="top"></div><div class="reading" aria-hidden="true"></div><nav><img class="monogram" src="./mn.svg" width="40" height="40" alt="MN"><div class="jump"><a href="#projects"><bdi class="fa">پروژه‌ها</bdi><bdi class="en">Projects</bdi></a><a href="#work"><bdi class="fa">سوابق کاری</bdi><bdi class="en">Experience</bdi></a><a href="#skills"><bdi class="fa">مهارت‌ها</bdi><bdi class="en">Skills</bdi></a><a href="#certificates"><bdi class="fa">گواهینامه‌ها</bdi><bdi class="en">Certificates</bdi></a><a href="#education"><bdi class="fa">تحصیلات</bdi><bdi class="en">Education</bdi></a><a href="#contact"><bdi class="fa">تماس</bdi><bdi class="en">Contact</bdi></a></div><button onclick="print()"><bdi class="fa">چاپ / ذخیره PDF</bdi><bdi class="en">Print / Save PDF</bdi></button><button onclick="toggleLanguage()"><bdi class="fa">English</bdi><bdi class="en">فارسی</bdi></button><button id="theme" onclick="switchTheme()" aria-label="تغییر تم">
 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
 <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
@@ -473,7 +485,16 @@ body{isolation:isolate}
 <bdi dir="ltr">Veeam</bdi><small class="fa">متوسط</small><small class="en">Intermediate</small>
 <div class="track" aria-hidden="true"></div></div>
 </div>
-</div></section><div id="education"></div>
+</div></section><section id="certificates">
+<h2 class="fa">گواهینامه‌ها</h2><h2 class="en">Certificates</h2>
+<p class="fa">این تصاویر نمونه‌اند و تا زمان بارگذاری مدارک اصلی نمایش داده می‌شوند.</p>
+<p class="en">These are sample images. Actual certificates have not yet been uploaded.</p>
+<div class="cert-grid">
+<figure><img src="sample-1.svg" width="480" height="320" alt="" loading="lazy"><figcaption><b class="fa">شبکه‌های کامپیوتری</b><b class="en">Networking</b><small class="fa">نمونه</small><small class="en">Sample</small></figcaption></figure>
+<figure><img src="sample-2.svg" width="480" height="320" alt="" loading="lazy"><figcaption><b class="fa">امنیت اطلاعات</b><b class="en">Information security</b><small class="fa">نمونه</small><small class="en">Sample</small></figcaption></figure>
+<figure><img src="sample-3.svg" width="480" height="320" alt="" loading="lazy"><figcaption><b class="fa">مجازی‌سازی</b><b class="en">Virtualization</b><small class="fa">نمونه</small><small class="en">Sample</small></figcaption></figure>
+</div></section>
+<div id="education"></div>
 <section class="academic">
 <div class="study">
 <h2 class="fa">تحصیلات</h2><h2 class="en">Education</h2>
@@ -600,7 +621,7 @@ function refreshNavigation(){
  if(y>0 && max-y<2){
   active=destinations.at(-1)
   if(requested==='#education')active=destinations.at(-2)
- }else if(active && active.link.hash==='#skills' && requested!=='#skills'){
+ }else if(active && active.link.hash==='#certificates' && requested!=='#certificates'){
   const education=destinations.at(-2)
   if(education.section.getBoundingClientRect().top<innerHeight*.45)active=education
  }

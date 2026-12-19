@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320">
+<rect width="480" height="320" fill="#e7edff"/>
+<rect x="22" y="22" width="436" height="276" rx="8" fill="#fff" stroke="#345296" stroke-opacity=".35" stroke-width="2"/>
+<path d="M22 30Q22 22 30 22H155L22 117Z M458 290Q458 298 450 298H325L458 203Z" fill="#345296"/>
+<g stroke="#345296" stroke-width="4" stroke-linecap="round" fill="none" stroke-linejoin="round">
+<circle cx="240" cy="96" r="46" fill="#e7edff" stroke="none"/>
+<path transform="translate(240 96)" d="M0 -29L24 -19V-2Q24 17 0 30Q-24 17-24 -2V-19Z M-10 -1L-2 7L12 -8"/>
+<path opacity=".2" d="M98 206H382M135 222H345"/>
+</g>
+<g text-anchor="middle" fill="#345296" font-family="Arial,sans-serif" font-weight="bold">
+<text x="240" y="179" font-size="26">INFORMATION SECURITY</text>
+<text x="240" y="266" font-size="22" letter-spacing="5">SAMPLE</text>
+</g></svg>
