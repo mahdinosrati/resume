@@ -301,8 +301,43 @@ footer,#contact h2,#contact p,.channels svg,.channels i,.channels b{display:none
 .channels a:nth-child(2) small,.channels a:nth-child(3) small{display:none}
 .channels a:nth-child(n+2):after{content:attr(href);font-size:9px;direction:ltr;unicode-bidi:isolate}
 }
+@media screen{
+html{scroll-padding-top:var(--headroom,100px)}
+#top{height:16px}
+nav{position:sticky;top:10px;z-index:10;padding:12px 16px;border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 6px 24px #0618260c}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+nav{background:color-mix(in srgb,var(--card) 80%,transparent);-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%)}
+}
+nav.scrolled{box-shadow:0 8px 26px #0618261a}
+.jump{gap:4px}
+.jump a{position:relative;padding:6px 10px;border-radius:10px;font-size:14px;white-space:nowrap}
+.jump a:hover,.jump a[aria-current]{background:var(--soft);color:var(--accent);text-decoration:none}
+.jump a:after{content:"";position:absolute;bottom:2px;inset-inline:34%;height:2px;border-radius:4px;background:var(--accent);transform:scaleX(0)}
+.jump a[aria-current]:after{transform:scaleX(1)}
+.reading{position:fixed;inset:0 0 auto;height:3px;z-index:11;background:var(--accent);transform:scaleX(0);transform-origin:left;pointer-events:none}
+html[dir=rtl] .reading{transform-origin:right}
+@media(max-width:930px){
+nav{padding:9px 10px;gap:6px}
+nav button{padding:0 10px;height:36px;font-size:13px}
+nav #theme{width:36px}
+.jump{order:5;width:100%;margin:0;justify-content:space-evenly;gap:1px}
+.jump a{padding:5px 4px;font-size:clamp(11px,3.3vw,14px)}
+html{scroll-padding-top:var(--headroom,106px)}
+}
+@media(max-width:500px){
+#top{height:10px}
+nav{top:6px;padding:8px 5px;border-radius:16px}
+nav strong{font-size:21px;margin-inline-start:5px}
+.jump a{padding-inline:3px}
+}
+@media(prefers-reduced-motion:no-preference){
+.reading{transition:transform .12s linear}
+.jump a{transition:background-color .2s,color .2s}
+.jump a:after{transition:transform .22s ease-out}
+}
+}
 </style>
-<nav id="top"><strong dir="ltr">MN<i>.</i></strong><div class="jump"><a href="#projects"><bdi class="fa">پروژه‌ها</bdi><bdi class="en">Projects</bdi></a><a href="#work"><bdi class="fa">سوابق کاری</bdi><bdi class="en">Experience</bdi></a><a href="#skills"><bdi class="fa">مهارت‌ها</bdi><bdi class="en">Skills</bdi></a><a href="#education"><bdi class="fa">تحصیلات</bdi><bdi class="en">Education</bdi></a><a href="#contact"><bdi class="fa">تماس</bdi><bdi class="en">Contact</bdi></a></div><button onclick="print()"><bdi class="fa">چاپ / ذخیره PDF</bdi><bdi class="en">Print / Save PDF</bdi></button><button onclick="toggleLanguage()"><bdi class="fa">English</bdi><bdi class="en">فارسی</bdi></button><button id="theme" onclick="switchTheme()" aria-label="تغییر تم">
+<div id="top"></div><div class="reading" aria-hidden="true"></div><nav><strong dir="ltr">MN<i>.</i></strong><div class="jump"><a href="#projects"><bdi class="fa">پروژه‌ها</bdi><bdi class="en">Projects</bdi></a><a href="#work"><bdi class="fa">سوابق کاری</bdi><bdi class="en">Experience</bdi></a><a href="#skills"><bdi class="fa">مهارت‌ها</bdi><bdi class="en">Skills</bdi></a><a href="#education"><bdi class="fa">تحصیلات</bdi><bdi class="en">Education</bdi></a><a href="#contact"><bdi class="fa">تماس</bdi><bdi class="en">Contact</bdi></a></div><button onclick="print()"><bdi class="fa">چاپ / ذخیره PDF</bdi><bdi class="en">Print / Save PDF</bdi></button><button onclick="toggleLanguage()"><bdi class="fa">English</bdi><bdi class="en">فارسی</bdi></button><button id="theme" onclick="switchTheme()" aria-label="تغییر تم">
 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
 <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
@@ -537,5 +572,52 @@ function toggleLanguage(){
  root.dir=english?'ltr':'rtl'
  labelCards()
 }
+const bar=document.querySelector('.reading')
+const menu=document.querySelector('nav')
+const destinations=Array.from(menu.querySelectorAll('.jump a'),link=>({
+ link, section:document.querySelector(link.hash)
+}))
+let pending=false, headroom=0
+let requested=location.hash
+function refreshNavigation(){
+ pending=false
+ const max=Math.max(0,document.documentElement.scrollHeight-innerHeight)
+ const y=Math.max(0,window.scrollY)
+ bar.style.transform='scaleX('+(max?Math.min(1,y/max):0)+')'
+ menu.classList.toggle('scrolled',y>10)
+ let active=null
+ for(const item of destinations){
+  if(item.section.getBoundingClientRect().top<=headroom+36)active=item
+ }
+ // The last two anchors can share the same scroll position on large screens.
+ if(y>0 && max-y<2){
+  active=destinations.at(-1)
+  if(requested==='#education')active=destinations.at(-2)
+ }else if(active && active.link.hash==='#skills' && requested!=='#skills'){
+  const education=destinations.at(-2)
+  if(education.section.getBoundingClientRect().top<innerHeight*.45)active=education
+ }
+ for(const {link} of destinations){
+  if(link===active?.link){
+   if(!link.hasAttribute('aria-current'))link.setAttribute('aria-current','location')
+  }else link.removeAttribute('aria-current')
+ }
+}
+function queueNavigation(){
+ if(!pending){pending=true;requestAnimationFrame(refreshNavigation)}
+}
+function sizeMenu(){
+ headroom=menu.offsetHeight+14
+ root.style.setProperty('--headroom',headroom+'px')
+ queueNavigation()
+}
+new ResizeObserver(sizeMenu).observe(menu)
+new ResizeObserver(queueNavigation).observe(document.body)
+window.addEventListener('scroll',queueNavigation,{passive:true})
+window.addEventListener('resize',sizeMenu)
+window.addEventListener('hashchange',()=>{requested=location.hash;queueNavigation()})
+for(const {link} of destinations)link.addEventListener('click',()=>{requested=link.hash;queueNavigation()})
+for(const event of ['wheel','touchstart','keydown'])window.addEventListener(event,()=>{requested='';queueNavigation()},{passive:true})
+sizeMenu()
 </script>
 </html>
