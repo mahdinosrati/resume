@@ -175,7 +175,7 @@ dialog[open].leaving::backdrop{animation:shade .16s ease-in reverse}
 html[dir=rtl] .track:before{transform-origin:right}
 @media screen and (prefers-reduced-motion:no-preference){
 @keyframes fillSkill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.skill.reveal .track:before{animation:fillSkill .8s cubic-bezier(.22,.7,.25,1) calc(var(--step)*70ms) backwards}
+.skill.reveal .track:before,.language.reveal .track:before{animation:fillSkill .8s cubic-bezier(.22,.7,.25,1) calc(var(--step)*70ms) backwards}
 .skill svg{transition:transform .25s}
 .skill:hover svg{transform:translateY(-2px)}
 }
@@ -233,6 +233,37 @@ html[dir=rtl] .track:before{transform-origin:right}
 .emblem img{width:40px;height:24px}
 .job time{font-size:10px;padding:0}
 .job ul{margin:2px 0}
+}
+.academic{grid-template-columns:1.2fr 1fr;gap:36px}
+.academic h2{margin-bottom:20px}
+.academic small,.credit a{color:var(--muted)}
+.school,.degree{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.school{flex-wrap:nowrap;margin-bottom:16px}
+.school img{object-fit:contain;background:white;padding:6px;border-radius:12px;border:1px solid #dfe7ea}
+.school h3{font-size:16px;line-height:1.6}
+.degree{border-top:1px solid var(--line);padding:11px 0;gap:6px 12px;font-size:15px}
+.degree small{font-size:13px}
+.degree em{margin-inline-start:auto;font:inherit;font-size:13px;background:var(--soft);color:var(--accent);border-radius:8px;padding:2px 9px}
+.languages{border-inline-start:1px solid var(--line);padding-inline-start:36px}
+.language{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;margin-top:30px}
+.language .track{grid-column:1/-1;height:8px}
+.credit{text-align:end;font-size:12px}
+.credit a:hover{text-decoration:underline}
+@media screen and (max-width:850px){
+.academic{display:block}
+.languages{border:0;border-top:1px solid var(--line);padding:20px 0 8px;margin-top:12px}
+.language{margin-top:20px}
+}
+@media print{
+.academic{grid-template-columns:1.3fr 1fr;gap:16px}
+.academic h2{margin:0}
+.school{margin:0;gap:6px}
+.school img{width:24px;height:32px;padding:2px}
+.school h3,.degree,.degree small,.degree em{font-size:10px}
+.degree,.degree em{padding:0}
+.languages{padding-inline-start:14px}
+.language{margin-top:5px}
+.credit{display:none}
 }
 </style>
 <nav><strong dir="ltr">MN<i>.</i></strong><div class="jump"><a href="#projects"><bdi class="fa">پروژه‌ها</bdi><bdi class="en">Projects</bdi></a><a href="#work"><bdi class="fa">سوابق کاری</bdi><bdi class="en">Experience</bdi></a><a href="#skills"><bdi class="fa">مهارت‌ها</bdi><bdi class="en">Skills</bdi></a><a href="#education"><bdi class="fa">تحصیلات</bdi><bdi class="en">Education</bdi></a></div><button onclick="print()"><bdi class="fa">چاپ / ذخیره PDF</bdi><bdi class="en">Print / Save PDF</bdi></button><button onclick="toggleLanguage()"><bdi class="fa">English</bdi><bdi class="en">فارسی</bdi></button><button id="theme" onclick="switchTheme()" aria-label="تغییر تم">
@@ -365,8 +396,24 @@ html[dir=rtl] .track:before{transform-origin:right}
 <div class="track" aria-hidden="true"></div></div>
 </div>
 </div></section><div id="education"></div>
-<section class="fa"><h2>تحصیلات و زبان‌ها</h2><div>کاردانی و کارشناسی مهندسی نرم‌افزار · دانشگاه آزاد اسلامی شهریار، ۱۳۹۷ تا ۱۴۰۱<br>ترکی پیشرفته · انگلیسی بالاتر از متوسط</div></section>
-<section class="en"><h2>Education & languages</h2><div>Associate and bachelor’s degrees in Software Engineering<br>Islamic Azad University, Shahriar · 2018–2022<br>Turkish — Advanced · English — Upper intermediate</div></section>
+<section class="academic">
+<div class="study">
+<h2 class="fa">تحصیلات</h2><h2 class="en">Education</h2>
+<div class="school"><img src="azad.png" alt="" width="50" height="62">
+<div><h3 class="fa">دانشگاه آزاد اسلامی، واحد شهریار</h3><h3 class="en">Islamic Azad University, Shahriar</h3>
+<small class="fa">مهندسی نرم‌افزار</small><small class="en">Software Engineering</small></div></div>
+<div class="degree fa"><b>کارشناسی</b><small>۱۳۹۹ تا ۱۴۰۱</small><em>معدل ۱۸</em></div>
+<div class="degree en"><b>Bachelor’s</b><small>2020–2022</small><em>GPA 18/20</em></div>
+<div class="degree fa"><b>کاردانی</b><small>۱۳۹۷ تا ۱۳۹۹</small><em>معدل ۱۷٫۷۶</em></div>
+<div class="degree en"><b>Associate</b><small>2018–2020</small><em>GPA 17.76/20</em></div>
+</div>
+<div class="languages">
+<h2 class="fa">زبان‌ها</h2><h2 class="en">Languages</h2>
+<div class="language" style="--fill:75%;--step:1"><b class="fa">ترکی</b><b class="en">Turkish</b><small class="fa">پیشرفته</small><small class="en">Advanced</small><div class="track" aria-hidden="true"></div></div>
+<div class="language" style="--fill:62.5%;--step:3"><b class="fa">انگلیسی</b><b class="en">English</b><small class="fa">بالاتر از متوسط</small><small class="en">Upper intermediate</small><div class="track" aria-hidden="true"></div></div>
+</div>
+</section>
+<div class="credit"><a href="https://commons.wikimedia.org/wiki/File:Azad_University_logo.png"><bdi class="fa">نشان دانشگاه آزاد اسلامی</bdi><bdi class="en">Logo by Islamic Azad University</bdi></a> · <a dir="ltr" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></div>
 </main>
 <footer dir="ltr"><a href="mailto:mahdinosrati07@gmail.com">mahdinosrati07@gmail.com</a><a href="#" aria-label="Top">↑</a></footer>
 <dialog id="projectDialog" aria-labelledby="projectTitle">
@@ -439,7 +486,7 @@ if('IntersectionObserver' in window){
    observer.unobserve(entry.target)
   }
  })
- document.querySelectorAll('section:not(#projects):not(.timeline), .project, .skill, .timeline article').forEach(section=>observer.observe(section))
+ document.querySelectorAll('section:not(#projects):not(.timeline), .project, .skill, .language, .timeline article').forEach(section=>observer.observe(section))
 }
 function toggleLanguage(){
  const root=document.documentElement, english=root.lang==='fa'
