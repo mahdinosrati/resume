@@ -116,8 +116,29 @@ html[dir=rtl] .groups>div>div{text-align:right}
 @media(max-width:720px){.jump{order:5;width:100%;margin-top:10px;justify-content:space-evenly;font-size:14px}nav{padding:16px 0}aside>div{align-content:start}.intro p{font-size:15px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media print{ul{margin:2px 0 8px}li+li{margin:0}.role,time,.groups h3{font-size:11px}.groups{grid-template-columns:1fr 1fr;gap:4px}span{margin:0;padding:0 4px}body{line-height:1.55}section{display:grid;grid-template-columns:20% 1fr;gap:10px}p, .intro p{font-size:11px}time{float:inline-end}}
+#projects{display:block;background:transparent;border:0;padding:12px 0 8px}
+.project-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.project-heading h2{margin:0;font-size:21px}
+.project-heading small{color:var(--muted)}
+.portfolio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.project{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.project svg{display:block;width:46px;height:46px;padding:10px;border-radius:14px;color:var(--accent);background:var(--soft);margin-bottom:14px}
+.project p{font-size:15px;margin:6px 0 0}
+#projects:hover{box-shadow:none}
+#projects.reveal{animation:none}
+@media(max-width:850px){.jump{gap:12px;font-size:14px}}
+@media(max-width:720px){.portfolio{grid-template-columns:1fr;gap:12px}.project{padding:20px}.jump{gap:6px;flex-wrap:wrap;font-size:13px}.project h3{font-size:17px}}
+@media screen and (prefers-reduced-motion:no-preference){
+.project.reveal{animation:enter .48s cubic-bezier(.2,.7,.3,1) var(--delay) backwards}
+.project,.project svg{transition:background-color .28s,transform .25s,border-color .25s,box-shadow .25s}
+}
+@media screen and (hover:hover) and (prefers-reduced-motion:no-preference){
+.project:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 24px #0000000c}
+.project:hover svg{transform:scale(1.06)}
+}
+@media print{#projects{display:none}}
 </style>
-<nav><strong dir="ltr">MN<i>.</i></strong><div class="jump"><a href="#work"><bdi class="fa">سوابق کاری</bdi><bdi class="en">Experience</bdi></a><a href="#skills"><bdi class="fa">مهارت‌ها</bdi><bdi class="en">Skills</bdi></a><a href="#education"><bdi class="fa">تحصیلات</bdi><bdi class="en">Education</bdi></a></div><button onclick="print()"><bdi class="fa">چاپ / ذخیره PDF</bdi><bdi class="en">Print / Save PDF</bdi></button><button onclick="toggleLanguage()"><bdi class="fa">English</bdi><bdi class="en">فارسی</bdi></button><button id="theme" onclick="switchTheme()" aria-label="تغییر تم">
+<nav><strong dir="ltr">MN<i>.</i></strong><div class="jump"><a href="#projects"><bdi class="fa">پروژه‌ها</bdi><bdi class="en">Projects</bdi></a><a href="#work"><bdi class="fa">سوابق کاری</bdi><bdi class="en">Experience</bdi></a><a href="#skills"><bdi class="fa">مهارت‌ها</bdi><bdi class="en">Skills</bdi></a><a href="#education"><bdi class="fa">تحصیلات</bdi><bdi class="en">Education</bdi></a></div><button onclick="print()"><bdi class="fa">چاپ / ذخیره PDF</bdi><bdi class="en">Print / Save PDF</bdi></button><button onclick="toggleLanguage()"><bdi class="fa">English</bdi><bdi class="en">فارسی</bdi></button><button id="theme" onclick="switchTheme()" aria-label="تغییر تم">
 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
 <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
@@ -141,6 +162,30 @@ html[dir=rtl] .groups>div>div{text-align:right}
 <div><b dir="ltr" class="fa">۶۰۰+</b><b class="en">600+</b><div class="fa">کاربر تحت پشتیبانی</div><div class="en">Users supported</div></div>
 <div><b dir="ltr" class="fa">۱۰۰+</b><b class="en">100+</b><div class="fa">ماشین مجازی تحت پایش</div><div class="en">Virtual machines monitored</div></div>
 </aside>
+<section id="projects">
+<div class="project-heading"><h2 class="fa">پروژه‌های منتخب</h2><h2 class="en">Selected projects</h2><small class="fa">گروه بامداد خوارزمی</small><small class="en">Bamdad Kharazmi Group</small></div>
+<div class="portfolio">
+<div class="project" style="--delay:0ms">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z"/><circle cx="12" cy="10" r="2"/><path d="M12 12v4"/></svg>
+<h3 class="fa">مدیریت متمرکز دسترسی‌ها</h3><h3 class="en">Centralized access management</h3>
+<p class="fa">برای شش شرکت زیرمجموعه، دامنهٔ جدید و Active Directory را راه‌اندازی کردم تا حساب‌ها و مجوزهای کاربران از یک نقطه مدیریت شوند.</p><p class="en">I set up a new domain and Active Directory so administrators could manage accounts and permissions for six subsidiaries in one place.</p>
+</div>
+<div class="project" style="--delay:75ms">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16H3V4h15v4M8 9h13v10h-3v3l-5-3H8Z"/><path d="M12 14h.1m2.4 0h.1m2.4 0h.1"/></svg>
+<h3 class="fa">پرتال ارتباطات سازمانی</h3><h3 class="en">Internal communications portal</h3>
+<p class="fa">گفت‌وگو، تماس صوتی، تبادل فایل و فضای ذخیره‌سازی مشترک را در یک پرتال داخلی کنار هم آوردم.</p><p class="en">I brought chat, voice calls, file sharing and shared storage together in one internal portal.</p>
+</div>
+<div class="project" style="--delay:150ms">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="15" height="12" rx="2"/><path d="M9 16v4m-4 0h8M6 10h6m-3-3 3 3-3 3"/><rect x="15" y="10" width="7" height="11" rx="1.5"/><path d="M18 18h1"/></svg>
+<h3 class="fa">دسترسی از راه دور</h3><h3 class="en">Remote access</h3>
+<p class="fa">راهکار دسترسی از راه دور را در سطح گروه پیاده‌سازی کردم تا کارکنان بتوانند از خارج از محل کار به سرویس‌های سازمان وصل شوند.</p><p class="en">I deployed a group-wide remote access service so staff could connect to company systems while working off-site.</p>
+</div>
+<div class="project" style="--delay:225ms">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg>
+<h3 class="fa">نوسازی شبکهٔ شعب</h3><h3 class="en">Branch network upgrades</h3>
+<p class="fa">در شعب و شرکت‌های زیرمجموعه، زیرساخت شبکه را بازسازی و تجهیزات را به‌روز کردم.</p><p class="en">I rebuilt network infrastructure and upgraded equipment across the group’s branches and subsidiaries.</p>
+</div>
+</div></section>
 <div id="work"></div><section class="fa"><h2>سوابق کاری</h2><div>
 <article><time>تیر ۱۴۰۵ تا امروز</time><h3>گروه بامداد خوارزمی</h3><div class="role">کارشناس فناوری اطلاعات</div><ul><li>دامنهٔ جدید و Active Directory را برای مدیریت یکپارچهٔ کاربران و سطح دسترسی آن‌ها راه‌اندازی کردم.</li><li>دسترسی از راه دور و پرتال داخلی تماس، پیام‌رسانی و اشتراک فایل را پیاده‌سازی کردم.</li><li>شبکه و تجهیزات زیرساختی شعب و شرکت‌های زیرمجموعه را نوسازی کردم.</li></ul></article>
 <article><time>اسفند ۱۴۰۳ تا آذر ۱۴۰۴</time><h3>ماهکس، گروه ماهان</h3><div class="role">کارشناس فناوری اطلاعات</div><ul><li>مشکلات شبکه، نرم‌افزار و سخت‌افزار بیش از ۶۰۰ کاربر را در شعب سراسر کشور پیگیری و رفع کردم.</li><li>در پایش و نگهداری دو اتاق سرور و بیش از ۱۰۰ ماشین مجازی و راه‌اندازی سرویس‌های جدید مشارکت داشتم.</li></ul></article>
@@ -163,7 +208,7 @@ if('IntersectionObserver' in window){
    observer.unobserve(entry.target)
   }
  })
- document.querySelectorAll('section').forEach(section=>observer.observe(section))
+ document.querySelectorAll('section:not(#projects), .project').forEach(section=>observer.observe(section))
 }
 function toggleLanguage(){
  const root=document.documentElement, english=root.lang==='fa'
