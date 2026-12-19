@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="MN">
+  <style>
+    .tile{fill:#006958}.mark{stroke:#f5fffb}.node{fill:#87f5cf}
+    @media(prefers-color-scheme:dark){.tile{fill:#67e6c6}.mark{stroke:#08252a}.node{fill:#115b56}}
+  </style>
+  <rect class="tile" width="48" height="48" rx="13"/>
+  <path class="mark" d="M7.5 34V14L17 26l9-12v20-20l14.5 20V21" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="node" cx="40.5" cy="14" r="2.7"/>
+</svg>
