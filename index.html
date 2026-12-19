@@ -198,6 +198,42 @@ html[dir=rtl] .track:before{transform-origin:right}
 .skill small:after{content:") "}
 #skills h3{margin:0}
 }
+.timeline{display:block}
+.timeline h2{margin-bottom:28px}
+.timeline article{display:grid;grid-template-columns:80px minmax(0,1fr);gap:24px;padding:0;border:0}
+.timeline article:before{display:none}
+.timeline article:not(:last-child):after{content:"";position:absolute;inset-inline-start:39px;top:66px;bottom:8px;width:2px;background:var(--line)}
+.emblem{width:80px;height:58px;background:white;border:1px solid #dfe7ea;border-radius:15px;display:grid;place-items:center}
+.emblem img{width:64px;height:36px;object-fit:contain}
+.timeline article:first-child .emblem{border-color:var(--accent);box-shadow:0 0 0 4px var(--soft)}
+.job time{padding:3px 12px;border-radius:18px;background:var(--bg);font-size:13px}
+.timeline article:first-child time{background:var(--soft);color:var(--accent)}
+.job ul{margin:12px 0 0}
+.timeline article:not(:last-child) .job{padding-bottom:32px}
+@media screen and (max-width:720px){
+.timeline{padding:20px 14px}
+.timeline article{grid-template-columns:58px minmax(0,1fr);gap:12px}
+.emblem{width:58px;height:48px;border-radius:12px}
+.emblem img{width:48px;height:30px}
+.timeline article:not(:last-child):after{inset-inline-start:28px;top:55px}
+.job time{width:fit-content;font-size:12px;padding:1px 8px;margin-bottom:6px}
+.job ul{font-size:14px;padding-inline-start:14px}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+@keyframes trace{from{transform:scaleY(0)}}
+.timeline article.reveal{animation:enter .55s cubic-bezier(.22,.7,.25,1) backwards}
+.timeline article.reveal:after{transform-origin:top;animation:trace .65s .12s ease-out backwards}
+}
+@media print{
+.timeline h2{margin-bottom:6px}
+.timeline article{grid-template-columns:48px 1fr;gap:12px}
+.timeline article:not(:last-child):after{display:none}
+.timeline article:not(:last-child) .job{padding-bottom:8px}
+.emblem{width:48px;height:34px;border-radius:7px}
+.emblem img{width:40px;height:24px}
+.job time{font-size:10px;padding:0}
+.job ul{margin:2px 0}
+}
 </style>
 <nav><strong dir="ltr">MN<i>.</i></strong><div class="jump"><a href="#projects"><bdi class="fa">پروژه‌ها</bdi><bdi class="en">Projects</bdi></a><a href="#work"><bdi class="fa">سوابق کاری</bdi><bdi class="en">Experience</bdi></a><a href="#skills"><bdi class="fa">مهارت‌ها</bdi><bdi class="en">Skills</bdi></a><a href="#education"><bdi class="fa">تحصیلات</bdi><bdi class="en">Education</bdi></a></div><button onclick="print()"><bdi class="fa">چاپ / ذخیره PDF</bdi><bdi class="en">Print / Save PDF</bdi></button><button onclick="toggleLanguage()"><bdi class="fa">English</bdi><bdi class="en">فارسی</bdi></button><button id="theme" onclick="switchTheme()" aria-label="تغییر تم">
 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -251,14 +287,14 @@ html[dir=rtl] .track:before{transform-origin:right}
 <button class="details" aria-haspopup="dialog"><bdi class="fa">جزئیات پروژه</bdi><bdi class="en">View project</bdi><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
 </div>
 </div></section>
-<div id="work"></div><section class="fa"><h2>سوابق کاری</h2><div>
-<article><time>تیر ۱۴۰۵ تا امروز</time><h3>گروه بامداد خوارزمی</h3><div class="role">کارشناس فناوری اطلاعات</div><ul><li>دامنهٔ جدید و Active Directory را برای مدیریت یکپارچهٔ کاربران و سطح دسترسی آن‌ها راه‌اندازی کردم.</li><li>دسترسی از راه دور و پرتال داخلی تماس، پیام‌رسانی و اشتراک فایل را پیاده‌سازی کردم.</li><li>شبکه و تجهیزات زیرساختی شعب و شرکت‌های زیرمجموعه را نوسازی کردم.</li></ul></article>
-<article><time>اسفند ۱۴۰۳ تا آذر ۱۴۰۴</time><h3>ماهکس، گروه ماهان</h3><div class="role">کارشناس فناوری اطلاعات</div><ul><li>مشکلات شبکه، نرم‌افزار و سخت‌افزار بیش از ۶۰۰ کاربر را در شعب سراسر کشور پیگیری و رفع کردم.</li><li>در پایش و نگهداری دو اتاق سرور و بیش از ۱۰۰ ماشین مجازی و راه‌اندازی سرویس‌های جدید مشارکت داشتم.</li></ul></article>
-<article><time>بهمن ۱۳۹۸ تا دی ۱۴۰۱</time><h3>استودیو پایا</h3><div class="role">پشتیبان فنی</div><ul><li>سرورها، کابل‌کشی شبکه و دوربین‌های مداربسته را راه‌اندازی کردم.</li><li>به حدود ۱۵ مشتری برای رفع مشکلات سخت‌افزاری، نرم‌افزاری و شبکه کمک کردم.</li></ul></article></div></section>
-<section class="en"><h2>Experience</h2><div>
-<article><time>Jun 2026 – Present</time><h3>Bamdad Kharazmi Group</h3><div class="role">IT Expert</div><ul><li>Deployed a new domain and Active Directory to manage user accounts and permissions across six subsidiaries.</li><li>Rolled out remote access and an internal portal for calls, messaging and shared files.</li><li>Modernized network infrastructure across branches and subsidiaries.</li></ul></article>
-<article><time>Feb – Nov 2025</time><h3>Mahex, Mahan Cargo</h3><div class="role">IT Specialist</div><ul><li>Resolved hardware, software and network issues for more than 600 users across branches nationwide.</li><li>Helped monitor and maintain two server rooms and over 100 virtual machines while deploying new IT services.</li></ul></article>
-<article><time>Jan 2020 – Dec 2022</time><h3>Paya Studio</h3><div class="role">Helpdesk</div><ul><li>Installed servers, network cabling and CCTV systems.</li><li>Troubleshot network, hardware and software issues for approximately 15 clients.</li></ul></article></div></section>
+<div id="work"></div><section class="fa timeline"><h2>سوابق کاری</h2><div>
+<article><div class="emblem"><img alt="" src="bamdad.webp"></div><div class="job"><time>تیر ۱۴۰۵ تا امروز</time><h3>گروه بامداد خوارزمی</h3><div class="role">کارشناس فناوری اطلاعات</div><ul><li>دامنهٔ جدید و Active Directory را برای مدیریت یکپارچهٔ کاربران و سطح دسترسی آن‌ها راه‌اندازی کردم.</li><li>دسترسی از راه دور و پرتال داخلی تماس، پیام‌رسانی و اشتراک فایل را پیاده‌سازی کردم.</li><li>شبکه و تجهیزات زیرساختی شعب و شرکت‌های زیرمجموعه را نوسازی کردم.</li></ul></div></article>
+<article><div class="emblem"><img alt="" src="mahex.svg"></div><div class="job"><time>اسفند ۱۴۰۳ تا آذر ۱۴۰۴</time><h3>ماهکس، گروه ماهان</h3><div class="role">کارشناس فناوری اطلاعات</div><ul><li>مشکلات شبکه، نرم‌افزار و سخت‌افزار بیش از ۶۰۰ کاربر را در شعب سراسر کشور پیگیری و رفع کردم.</li><li>در پایش و نگهداری دو اتاق سرور و بیش از ۱۰۰ ماشین مجازی و راه‌اندازی سرویس‌های جدید مشارکت داشتم.</li></ul></div></article>
+<article><div class="emblem"><img alt="" src="paya.png"></div><div class="job"><time>بهمن ۱۳۹۸ تا دی ۱۴۰۱</time><h3>استودیو پایا</h3><div class="role">پشتیبان فنی</div><ul><li>سرورها، کابل‌کشی شبکه و دوربین‌های مداربسته را راه‌اندازی کردم.</li><li>به حدود ۱۵ مشتری برای رفع مشکلات سخت‌افزاری، نرم‌افزاری و شبکه کمک کردم.</li></ul></div></article></div></section>
+<section class="en timeline"><h2>Experience</h2><div>
+<article><div class="emblem"><img alt="" src="bamdad.webp"></div><div class="job"><time>Jun 2026 – Present</time><h3>Bamdad Kharazmi Group</h3><div class="role">IT Expert</div><ul><li>Deployed a new domain and Active Directory to manage user accounts and permissions across six subsidiaries.</li><li>Rolled out remote access and an internal portal for calls, messaging and shared files.</li><li>Modernized network infrastructure across branches and subsidiaries.</li></ul></div></article>
+<article><div class="emblem"><img alt="" src="mahex.svg"></div><div class="job"><time>Feb – Nov 2025</time><h3>Mahex, Mahan Cargo</h3><div class="role">IT Specialist</div><ul><li>Resolved hardware, software and network issues for more than 600 users across branches nationwide.</li><li>Helped monitor and maintain two server rooms and over 100 virtual machines while deploying new IT services.</li></ul></div></article>
+<article><div class="emblem"><img alt="" src="paya.png"></div><div class="job"><time>Jan 2020 – Dec 2022</time><h3>Paya Studio</h3><div class="role">Helpdesk</div><ul><li>Installed servers, network cabling and CCTV systems.</li><li>Troubleshot network, hardware and software issues for approximately 15 clients.</li></ul></div></article></div></section>
 <section id="skills"><h2 class="fa">مهارت‌های فنی</h2><h2 class="en">Technical skills</h2><div class="groups">
 <div class="domain"><h3 class="fa">شبکه و مسیریابی</h3><h3 class="en">Networking & routing</h3>
 <div class="skill" style="--step:0;--fill:75%">
@@ -403,7 +439,7 @@ if('IntersectionObserver' in window){
    observer.unobserve(entry.target)
   }
  })
- document.querySelectorAll('section:not(#projects), .project, .skill').forEach(section=>observer.observe(section))
+ document.querySelectorAll('section:not(#projects):not(.timeline), .project, .skill, .timeline article').forEach(section=>observer.observe(section))
 }
 function toggleLanguage(){
  const root=document.documentElement, english=root.lang==='fa'
