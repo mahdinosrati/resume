@@ -2,7 +2,8 @@
 <html lang="fa" dir="rtl">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مهدی نصرتی | Mahdi Nosrati</title>
+<title>مهدی نصرتی | Mahdi Nosrati | IT Infrastructure & Networks</title>
+<meta name="description" content="Mahdi Nosrati — IT infrastructure and network specialist in Tehran. Active Directory, VMware and enterprise support.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
 <script>
 const root=document.documentElement
@@ -95,8 +96,28 @@ span:hover{transform:translateY(-2px)}
 }
 }
 @media print{aside{display:none}.intro img{width:60px;height:60px}.intro{grid-template-columns:65px 1fr}.intro h1{font-size:28px}.intro p{margin:8px 0}}
+.jump{display:flex;gap:26px;margin-inline-end:auto;font-size:15px}
+.jump a{color:var(--ink)}
+.jump a:hover{text-decoration:underline;text-underline-offset:6px;color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+[id]{scroll-margin-top:16px}
+time{float:inline-end;font-size:13px;font-weight:400;color:var(--muted)}
+.role{font-weight:600;color:var(--accent);font-size:15px}
+ul{padding-inline-start:18px;margin:10px 0 30px;color:var(--muted)}
+li+li{margin-top:5px}
+li::marker{color:var(--accent)}
+article:last-child ul{margin-bottom:0}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.groups h3{font-size:16px;margin-bottom:6px}
+.groups>div>div{text-align:start}
+html[dir=rtl] .groups>div>div{text-align:right}
+@media(min-width:721px){header{padding:48px 0}section{grid-template-columns:22% minmax(0,1fr);gap:16px}}
+@media(max-width:850px){time{float:none;display:block}.groups{grid-template-columns:1fr}}
+@media(max-width:720px){.jump{order:5;width:100%;margin-top:10px;justify-content:space-evenly;font-size:14px}nav{padding:16px 0}aside>div{align-content:start}.intro p{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{ul{margin:2px 0 8px}li+li{margin:0}.role,time,.groups h3{font-size:11px}.groups{grid-template-columns:1fr 1fr;gap:4px}span{margin:0;padding:0 4px}body{line-height:1.55}section{display:grid;grid-template-columns:20% 1fr;gap:10px}p, .intro p{font-size:11px}time{float:inline-end}}
 </style>
-<nav><strong dir="ltr">MN<i>.</i></strong><button onclick="print()"><bdi class="fa">چاپ / ذخیره PDF</bdi><bdi class="en">Print / Save PDF</bdi></button><button onclick="toggleLanguage()"><bdi class="fa">English</bdi><bdi class="en">فارسی</bdi></button><button id="theme" onclick="switchTheme()" aria-label="تغییر تم">
+<nav><strong dir="ltr">MN<i>.</i></strong><div class="jump"><a href="#work"><bdi class="fa">سوابق کاری</bdi><bdi class="en">Experience</bdi></a><a href="#skills"><bdi class="fa">مهارت‌ها</bdi><bdi class="en">Skills</bdi></a><a href="#education"><bdi class="fa">تحصیلات</bdi><bdi class="en">Education</bdi></a></div><button onclick="print()"><bdi class="fa">چاپ / ذخیره PDF</bdi><bdi class="en">Print / Save PDF</bdi></button><button onclick="toggleLanguage()"><bdi class="fa">English</bdi><bdi class="en">فارسی</bdi></button><button id="theme" onclick="switchTheme()" aria-label="تغییر تم">
 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
 <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
@@ -105,8 +126,8 @@ span:hover{transform:translateY(-2px)}
 <header>
 <div class="intro">
 <img src="portrait.png" width="100" height="100" alt="Mahdi Nosrati">
-<div class="fa"><b>کارشناس فناوری اطلاعات · تهران</b><h1>مهدی نصرتی</h1><p>روی راه‌اندازی و نگهداری شبکه، سرورها و سرویس‌های سازمانی کار می‌کنم. تمرکزم روی پایداری سرویس‌ها و ساده‌تر کردن دسترسی کاربران به ابزارهای کاری است.</p></div>
-<div class="en"><b>IT Specialist · Tehran</b><h1>Mahdi Nosrati</h1><p>I build and maintain networks, servers and enterprise services. My focus is keeping systems reliable and making everyday tools easier for people to access.</p></div>
+<div class="fa"><b>کارشناس زیرساخت و شبکه · تهران</b><h1>مهدی نصرتی</h1><p>از پشتیبانی فنی کاربران شروع کردم و امروز روی یکپارچه‌سازی شبکه و سرویس‌های سازمانی کار می‌کنم. در گروه بامداد خوارزمی، با راه‌اندازی Active Directory مدیریت حساب‌ها و دسترسی کاربران شش شرکت را متمرکز کردم.</p></div>
+<div class="en"><b>IT Infrastructure & Networks · Tehran</b><h1>Mahdi Nosrati</h1><p>I started in helpdesk support and now connect teams across multiple sites. At Bamdad Kharazmi Group, I deployed Active Directory to centralize account and access management across six subsidiaries.</p></div>
 <div class="links"><a href="mailto:mahdinosrati07@gmail.com"><bdi class="fa">ارسال ایمیل ↗</bdi><bdi class="en">Email me ↗</bdi></a><a href="https://www.linkedin.com/in/mahdi-nosrati-2887a332a/">LinkedIn ↗</a></div>
 </div>
 <svg viewBox="0 0 320 280" aria-hidden="true" fill="none" stroke="#007467" stroke-width="1.5">
@@ -116,19 +137,19 @@ span:hover{transform:translateY(-2px)}
 <g fill="#f8faf8"><circle cx="20" cy="80" r="6"/><circle cx="300" cy="80" r="6"/><circle cx="20" cy="225" r="6"/><circle cx="300" cy="225" r="6"/><circle cx="160" cy="12" r="6"/><circle cx="160" cy="262" r="6"/></g></svg>
 </header>
 <aside>
-<div><b dir="ltr" class="fa">۶</b><b class="en">6</b><div class="fa">شرکت با زیرساخت یکپارچه</div><div class="en">Subsidiaries connected</div></div>
+<div><b dir="ltr" class="fa">۶</b><b class="en">6</b><div class="fa">شرکت با مدیریت دسترسی متمرکز</div><div class="en">Subsidiaries with centralized access</div></div>
 <div><b dir="ltr" class="fa">۶۰۰+</b><b class="en">600+</b><div class="fa">کاربر تحت پشتیبانی</div><div class="en">Users supported</div></div>
 <div><b dir="ltr" class="fa">۱۰۰+</b><b class="en">100+</b><div class="fa">ماشین مجازی تحت پایش</div><div class="en">Virtual machines monitored</div></div>
 </aside>
-<section class="fa"><h2>سوابق کاری</h2><div>
-<article><time>تیر ۱۴۰۵ تا امروز</time><h3>کارشناس فناوری اطلاعات · گروه بامداد خوارزمی</h3><p>برای یکپارچه‌سازی زیرساخت شش شرکت، دامنه و Active Directory جدید راه‌اندازی کردم. دسترسی از راه دور و پرتال مشترک تماس، گفت‌وگو و تبادل فایل را هم پیاده‌سازی کردم.</p></article>
-<article><time>اسفند ۱۴۰۳ تا آذر ۱۴۰۴</time><h3>کارشناس فناوری اطلاعات · ماهکس، گروه ماهان</h3><p>از بیش از ۶۰۰ کاربر در شعب سراسر کشور پشتیبانی کردم و در پایش و نگهداری دو اتاق سرور و بیش از ۱۰۰ ماشین مجازی نقش داشتم.</p></article>
-<article><time>بهمن ۱۳۹۸ تا دی ۱۴۰۱</time><h3>پشتیبان فنی · استودیو پایا</h3><p>سرورها، تجهیزات شبکه و دوربین‌های مداربسته را راه‌اندازی کردم و مشکلات سخت‌افزاری و نرم‌افزاری حدود ۱۵ مشتری را برطرف می‌کردم.</p></article></div></section>
+<div id="work"></div><section class="fa"><h2>سوابق کاری</h2><div>
+<article><time>تیر ۱۴۰۵ تا امروز</time><h3>گروه بامداد خوارزمی</h3><div class="role">کارشناس فناوری اطلاعات</div><ul><li>دامنهٔ جدید و Active Directory را برای مدیریت یکپارچهٔ کاربران و سطح دسترسی آن‌ها راه‌اندازی کردم.</li><li>دسترسی از راه دور و پرتال داخلی تماس، پیام‌رسانی و اشتراک فایل را پیاده‌سازی کردم.</li><li>شبکه و تجهیزات زیرساختی شعب و شرکت‌های زیرمجموعه را نوسازی کردم.</li></ul></article>
+<article><time>اسفند ۱۴۰۳ تا آذر ۱۴۰۴</time><h3>ماهکس، گروه ماهان</h3><div class="role">کارشناس فناوری اطلاعات</div><ul><li>مشکلات شبکه، نرم‌افزار و سخت‌افزار بیش از ۶۰۰ کاربر را در شعب سراسر کشور پیگیری و رفع کردم.</li><li>در پایش و نگهداری دو اتاق سرور و بیش از ۱۰۰ ماشین مجازی و راه‌اندازی سرویس‌های جدید مشارکت داشتم.</li></ul></article>
+<article><time>بهمن ۱۳۹۸ تا دی ۱۴۰۱</time><h3>استودیو پایا</h3><div class="role">پشتیبان فنی</div><ul><li>سرورها، کابل‌کشی شبکه و دوربین‌های مداربسته را راه‌اندازی کردم.</li><li>به حدود ۱۵ مشتری برای رفع مشکلات سخت‌افزاری، نرم‌افزاری و شبکه کمک کردم.</li></ul></article></div></section>
 <section class="en"><h2>Experience</h2><div>
-<article><time>Jun 2026 – Present</time><h3>IT Expert · Bamdad Kharazmi Group</h3><p>I set up a new domain and Active Directory to centralize access across six subsidiaries. I also deployed remote access and a shared portal for calls, chat and file sharing.</p></article>
-<article><time>Feb – Nov 2025</time><h3>IT Specialist · Mahex, Mahan Cargo</h3><p>I supported over 600 users nationwide and helped monitor and maintain two server rooms and more than 100 virtual machines.</p></article>
-<article><time>Jan 2020 – Dec 2022</time><h3>Helpdesk · Paya Studio</h3><p>I installed servers, network equipment and CCTV systems and resolved hardware and software issues for about 15 clients.</p></article></div></section>
-<section><h2 class="fa">مهارت‌های فنی</h2><h2 class="en">Technical skills</h2><div dir="ltr"><span>Windows Server</span><span>Active Directory</span><span>VMware ESX</span><span>Veeam</span><span>Linux</span><span>macOS</span><span>DNS</span><span>DHCP</span><span>VoIP</span><span>CCNA</span><span>MTCNA</span><span>MTCRE</span><span>Network+</span><span>Security+</span><span>A+</span></div></section>
+<article><time>Jun 2026 – Present</time><h3>Bamdad Kharazmi Group</h3><div class="role">IT Expert</div><ul><li>Deployed a new domain and Active Directory to manage user accounts and permissions across six subsidiaries.</li><li>Rolled out remote access and an internal portal for calls, messaging and shared files.</li><li>Modernized network infrastructure across branches and subsidiaries.</li></ul></article>
+<article><time>Feb – Nov 2025</time><h3>Mahex, Mahan Cargo</h3><div class="role">IT Specialist</div><ul><li>Resolved hardware, software and network issues for more than 600 users across branches nationwide.</li><li>Helped monitor and maintain two server rooms and over 100 virtual machines while deploying new IT services.</li></ul></article>
+<article><time>Jan 2020 – Dec 2022</time><h3>Paya Studio</h3><div class="role">Helpdesk</div><ul><li>Installed servers, network cabling and CCTV systems.</li><li>Troubleshot network, hardware and software issues for approximately 15 clients.</li></ul></article></div></section>
+<section id="skills"><h2 class="fa">مهارت‌های فنی</h2><h2 class="en">Technical skills</h2><div class="groups"><div><h3 class="fa">شبکه و ارتباطات</h3><h3 class="en">Networking</h3><div dir="ltr"><span>DNS</span><span>DHCP</span><span>VoIP</span><span>CCNA</span><span>MTCNA</span><span>MTCRE</span><span>Network+</span></div></div><div><h3 class="fa">سیستم‌ها و دسترسی</h3><h3 class="en">Systems & identity</h3><div dir="ltr"><span>Windows Server</span><span>Active Directory</span><span>Linux</span><span>macOS</span></div></div><div><h3 class="fa">مجازی‌سازی و پشتیبان‌گیری</h3><h3 class="en">Virtualization & backup</h3><div dir="ltr"><span>VMware ESX</span><span>Veeam</span></div></div><div><h3 class="fa">امنیت و پشتیبانی</h3><h3 class="en">Security & support</h3><div dir="ltr"><span>Security+</span><span>A+</span></div></div></div></section><div id="education"></div>
 <section class="fa"><h2>تحصیلات و زبان‌ها</h2><div>کاردانی و کارشناسی مهندسی نرم‌افزار · دانشگاه آزاد اسلامی شهریار، ۱۳۹۷ تا ۱۴۰۱<br>ترکی پیشرفته · انگلیسی بالاتر از متوسط</div></section>
 <section class="en"><h2>Education & languages</h2><div>Associate and bachelor’s degrees in Software Engineering<br>Islamic Azad University, Shahriar · 2018–2022<br>Turkish — Advanced · English — Upper intermediate</div></section>
 </main>
