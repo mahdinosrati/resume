@@ -377,6 +377,13 @@ body{isolation:isolate}
 .cert-grid figure{transition:border-color .2s,box-shadow .2s}
 .cert-grid figure:hover{box-shadow:0 5px 16px #0001}
 }
+#viewer .tools{padding:10px 6px;gap:clamp(4px,1vw,10px)}
+#viewer .step{color:var(--accent);border-radius:50%;width:40px;height:40px;flex-shrink:0}
+#viewer .step:first-child{margin-right:auto}
+#viewer .step:last-child{margin-left:auto}
+#position{direction:ltr;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
+#certTitle{margin-inline-end:auto}
+@media(max-width:370px){#viewer #resetZoom{min-width:54px;padding:0 4px}.view-head{gap:6px;padding:8px}#certTitle{font-size:14px}}
 </style>
 <canvas id="network" aria-hidden="true"></canvas><div id="top"></div><div class="reading" aria-hidden="true"></div><nav><img class="monogram" src="./mn.svg" width="40" height="40" alt="MN"><div class="jump"><a href="#projects"><bdi class="fa">پروژه‌ها</bdi><bdi class="en">Projects</bdi></a><a href="#work"><bdi class="fa">سوابق کاری</bdi><bdi class="en">Experience</bdi></a><a href="#skills"><bdi class="fa">مهارت‌ها</bdi><bdi class="en">Skills</bdi></a><a href="#certificates"><bdi class="fa">گواهینامه‌ها</bdi><bdi class="en">Certificates</bdi></a><a href="#education"><bdi class="fa">تحصیلات</bdi><bdi class="en">Education</bdi></a><a href="#contact"><bdi class="fa">تماس</bdi><bdi class="en">Contact</bdi></a></div><button onclick="print()"><bdi class="fa">چاپ / ذخیره PDF</bdi><bdi class="en">Print / Save PDF</bdi></button><button onclick="toggleLanguage()"><bdi class="fa">English</bdi><bdi class="en">فارسی</bdi></button><button id="theme" onclick="switchTheme()" aria-label="تغییر تم">
 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -786,7 +793,44 @@ sizeMenu()
   y=dy+(y-dy)*scale/before
   render()
  }
- document.querySelectorAll('.cert-grid figure').forEach(figure=>{
+ const figures=Array.from(document.querySelectorAll('.cert-grid figure'))
+ const tools=viewer.querySelector('.tools')
+ const counter=document.createElement('output')
+ counter.id='position'
+ viewer.querySelector('h2').after(counter)
+ viewer.querySelector('h2').setAttribute('aria-live','polite')
+ let index=0,swipe=null,slide
+ function showCertificate(i,side=0){
+  index=(i+figures.length)%figures.length
+  const figure=figures[index]
+  const title=figure.querySelector('button').getAttribute('aria-label')
+  viewer.querySelector('h2').textContent=picture.alt=title
+  const number=new Intl.NumberFormat(root.lang)
+  counter.textContent=number.format(index+1)+' / '+number.format(figures.length)
+  slide?.cancel()
+  stage.classList.add('dragging')
+  zoom(1)
+  picture.src=figure.querySelector('img').src
+  void picture.offsetWidth
+  stage.classList.remove('dragging')
+  if(side&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   slide=picture.animate([{opacity:.25,translate:(side*12)+'% 0'},{opacity:1,translate:'0 0'}],{duration:270,easing:'cubic-bezier(.2,.7,.25,1)'})
+  }
+ }
+ function advance(side){
+  if(points.size)return
+  showCertificate(index+side*(root.dir==='rtl'?-1:1),side)
+ }
+ const steps=[-1,1].map(side=>{
+  const arrow=document.createElement('button')
+  arrow.className='step'
+  arrow.innerHTML='<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+(side<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>'
+  arrow.onclick=()=>advance(side)
+  if(side<0)tools.prepend(arrow)
+  else tools.append(arrow)
+  return arrow
+ })
+ figures.forEach((figure,i)=>{
   const button=document.createElement('button')
   button.className='preview'
   button.setAttribute('aria-haspopup','dialog')
@@ -800,9 +844,9 @@ sizeMenu()
   new MutationObserver(label).observe(root,{attributes:true,attributeFilter:['lang']})
   figure.onclick=()=>{
    button.focus({preventScroll:true})
-   const title=button.getAttribute('aria-label')
-   viewer.querySelector('h2').textContent=picture.alt=title
-   picture.src=figure.querySelector('img').src
+   showCertificate(i)
+   const names=root.lang==='fa'?['گواهینامهٔ بعدی','گواهینامهٔ قبلی']:['Previous certificate','Next certificate']
+   steps.forEach((btn,n)=>{btn.title=names[n];btn.setAttribute('aria-label',names[n])})
    const labels=root.lang==='fa'?['بستن','کوچک‌نمایی','اندازهٔ اولیه','بزرگ‌نمایی']:['Close','Zoom out','Reset zoom','Zoom in']
    ;[close,less,reset,more].forEach((b,i)=>{b.title=labels[i];b.setAttribute('aria-label',labels[i])})
    zoom(1)
@@ -830,6 +874,10 @@ sizeMenu()
   if(['+','=','-','0'].includes(e.key))zoom(e.key==='0'?1:scale+(e.key==='-'?-.5:.5))
   if(e.key.startsWith('Arrow')){
    e.preventDefault()
+   if((scale===1||e.shiftKey)&&['ArrowLeft','ArrowRight'].includes(e.key)){
+    advance(e.key==='ArrowLeft'?-1:1)
+    return
+   }
    x+=e.key==='ArrowLeft'?40:e.key==='ArrowRight'?-40:0
    y+=e.key==='ArrowUp'?40:e.key==='ArrowDown'?-40:0
    render()
@@ -849,6 +897,7 @@ sizeMenu()
   stage.setPointerCapture(e.pointerId)
   points.set(e.pointerId,offset(e))
   moved=points.size>1
+  swipe=!moved&&scale===1?offset(e):null
  }
  function distance(){
   const [a,b]=points.values()
@@ -872,6 +921,14 @@ sizeMenu()
   if(!points.delete(e.pointerId))return
   if(!points.size){
    stage.classList.remove('dragging')
+   if(swipe&&e.type==='pointerup'&&scale===1){
+    const end=offset(e),dx=end[0]-swipe[0],dy=end[1]-swipe[1]
+    swipe=null
+    if(Math.abs(dx)>Math.min(70,stage.clientWidth*.15)&&Math.abs(dx)>1.4*Math.abs(dy)){
+     advance(dx<0?1:-1)
+     return
+    }
+   }
    if(!moved&&e.type==='pointerup')zoom(scale===1?2:1,...offset(e))
   }
  }
